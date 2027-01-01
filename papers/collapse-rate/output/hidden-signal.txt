@@ -1,0 +1,156 @@
+hidden-signal.c 63d091b20b803d08; 9 telemetry files with the expected contents
+
+==============================================================================================================
+1. The data as they are
+==============================================================================================================
+  2017-04-21 12:00 to 2017-04-24 07:00: 241201 s, 237299 s after the cuts
+  the recorded distance varies by 364.6 pm rms, the control force by 401.9 fN; amplitudes in fm s^-2 Hz^-1/2
+    transients cut out                   2.151 at 2.143 mHz (124 windows), 2.014 at 3.572 mHz (209), together 2.0658, limit 2.164
+    transients fitted                    2.136 at 2.143 mHz (128 windows), 2.014 at 3.572 mHz (214), together 2.0606, limit 2.157
+    cut out, 2 of the 30 pickup series   2.168 at 2.143 mHz (124 windows), 2.180 at 3.572 mHz (209), together 2.1753, limit 2.278
+    fitted, 2 of the 30 pickup series    2.149 at 2.143 mHz (128 windows), 2.187 at 3.572 mHz (214), together 2.1727, limit 2.274
+    transient at 2017-04-23 03:28, 81.7 sigma
+    fitted: start 2017-04-23 03:28, decay times 5.3 and 5.2 s, impulse 1.1304 pm/s
+  bands, mHz               0.55   0.92   1.54   2.56   4.29   7.13  11.90  19.90  33.00  55.30
+    before the cleaning   10.86   6.90  22.74  28.55  27.32  35.64  52.75  79.42  81.22  83.07
+    cleaned               13.27   2.79   2.39   2.02   2.08   2.28   2.55   4.35   9.97  27.57
+    published              3.52   2.64   2.45   2.04   2.19   2.24   2.19   2.66   4.30  10.25
+    cleaned/published      3.77   1.05   0.97   0.99   0.95   1.02   1.16   1.64   2.32   2.69
+
+==============================================================================================================
+2. Forty blind copies
+==============================================================================================================
+  strengths sealed: 4c6dbf83d69e75e4
+  results fixed:    20e31f5967f8345d
+  opened. seed 1482418251782267058
+  hidden  recovered  difference     limit
+   0.000    0.000                  2.164   above
+   0.000    0.000                  2.164   above
+   0.000    0.000                  2.164   above
+   0.000    0.000                  2.164   above
+   0.000    0.000                  2.164   above
+   0.000    0.000                  2.164   above
+   0.502    0.440   -0.7 sigma     2.212   above
+   0.502    0.587   +1.1 sigma     2.249   above
+   0.551    0.622   +0.9 sigma     2.260   above
+   0.887    0.779   -1.2 sigma     2.312   above
+   0.930    0.979   +0.6 sigma     2.394   above
+   1.176    1.126   -0.6 sigma     2.464   above
+   1.237    1.185   -0.6 sigma     2.494   above
+   1.411    1.436   +0.3 sigma     2.635   above
+   1.445    1.487   +0.5 sigma     2.666   above
+   1.447    1.738   +3.6 sigma     2.827   above
+   1.724    1.734   +0.1 sigma     2.825   above
+   1.797    1.752   -0.5 sigma     2.837   above
+   1.922    1.916   -0.1 sigma     2.951   above
+   2.162    2.193   +0.3 sigma     3.155   above
+   2.232    2.261   +0.3 sigma     3.208   above
+   2.517    2.573   +0.5 sigma     3.456   above
+   2.532    2.302   -2.1 sigma     3.239   above
+   2.697    2.678   -0.2 sigma     3.542   above
+   2.780    2.672   -1.0 sigma     3.537   above
+   2.988    2.926   -0.5 sigma     3.751   above
+   3.078    3.140   +0.5 sigma     3.936   above
+   3.447    3.407   -0.3 sigma     4.173   above
+   3.855    3.776   -0.6 sigma     4.508   above
+   3.929    3.799   -0.9 sigma     4.529   above
+   4.422    4.485   +0.4 sigma     5.171   above
+   4.585    4.473   -0.7 sigma     5.160   above
+   5.085    4.870   -1.3 sigma     5.540   above
+   5.378    5.473   +0.6 sigma     6.127   above
+   5.753    5.713   -0.2 sigma     6.363   above
+   6.388    6.411   +0.1 sigma     7.054   above
+   8.048    7.735   -1.3 sigma     8.385   above
+   8.678    8.794   +0.5 sigma     9.461   above
+   9.021    9.565   +2.2 sigma    10.248   above
+   9.102    8.961   -0.5 sigma     9.632   above
+  limit above the hidden strength in 40 of 40 copies, 34 with a signal
+  differences: mean -0.02 sigma, rms 1.03 sigma
+  recovered over hidden power, all copies together: 0.994 +- 0.014
+
+==============================================================================================================
+3. Many hidden signals
+==============================================================================================================
+  hidden  trials    recovered power      share left       limit above hidden   found  fitted  windows
+       1     960   0.9977 +- 0.0055   0.9961 +- 0.0027   100.0 +- 0.0 percent    1.01    0.00      333
+   1.755     960   0.9997 +- 0.0037   0.9969 +- 0.0016   100.0 +- 0.0 percent    1.01    0.00      333
+       2     960   1.0007 +- 0.0032   0.9976 +- 0.0014   100.0 +- 0.0 percent    1.02    0.00      333
+       4     960   0.9983 +- 0.0022   0.9962 +- 0.0007   100.0 +- 0.0 percent    1.01    0.00      333
+       8     960   1.0001 +- 0.0020   0.9970 +- 0.0004    99.8 +- 0.1 percent    1.01    0.00      333
+      40     960   1.0046 +- 0.0018   0.9962 +- 0.0001    95.6 +- 0.7 percent    0.32    0.00      339
+  recovered power, all strengths together: 1.0011 +- 0.0010
+  a hidden signal of 1.755 changes the recorded distance by 9.4 pm rms and the control force by 0.18 fN
+
+==============================================================================================================
+4. The same with three transients added at random, decay times 10 to 3000 s, impulses 0.3 to 30 pm/s
+==============================================================================================================
+  cut out
+  hidden  trials    recovered power      share left       limit above hidden   found  fitted  windows
+       0     480    level 2.0701 +- 0.0007                                           2.92    0.00      315
+   1.755     480   1.0046 +- 0.0051   0.9974 +- 0.0022   100.0 +- 0.0 percent    2.77    0.00      317
+       4     480   0.9990 +- 0.0033   0.9961 +- 0.0011   100.0 +- 0.0 percent    2.48    0.00      319
+       8     480   1.0028 +- 0.0028   0.9963 +- 0.0005    99.8 +- 0.2 percent    2.16    0.00      322
+  fitted and subtracted
+  hidden  trials    recovered power      share left       limit above hidden   found  fitted  windows
+       0     480    level 2.0742 +- 0.0007                                           4.10    3.82      339
+   1.755     480   1.0058 +- 0.0050   0.9922 +- 0.0021   100.0 +- 0.0 percent    3.75    3.53      340
+       4     480   1.0050 +- 0.0034   0.9945 +- 0.0010   100.0 +- 0.0 percent    3.41    3.23      340
+       8     480   1.0098 +- 0.0027   0.9956 +- 0.0005   100.0 +- 0.0 percent    2.71    2.61      341
+
+==============================================================================================================
+5. A wrong analysis: it also fits the laser reading and the control force
+==============================================================================================================
+  level of the untouched data 1.998
+  hidden  trials    recovered power      share left       limit above hidden   found  fitted  windows
+       2     480   0.8653 +- 0.0041   0.9231 +- 0.0019   100.0 +- 0.0 percent    1.01    0.00      333
+       8     480   0.6523 +- 0.0018   0.6931 +- 0.0011     0.0 +- 0.0 percent    1.00    0.00      333
+
+==============================================================================================================
+6. The quietest of nine stretches
+==============================================================================================================
+  start (UTC)        length    2.143 mHz  3.572 mHz  together   windows  transients   limit   as the lowest of nine
+  2016-08-12 13:52   0.76 d     8.113      7.476      7.718        89        1         8.460   8.901
+  2016-08-24 14:00   2.33 d     8.321      6.699      7.350       285        0         7.728   7.942
+  2016-09-05 17:00   0.44 d     6.178      5.445      5.724        52        0         6.467   6.922
+  2016-09-11 12:10   4.67 d     3.885      3.893      3.890       543        3         4.033   4.112
+  2016-10-04 01:10   1.25 d     3.793      4.031      3.943       152        0         4.227   4.391
+  2016-11-30 19:06   0.58 d     7.868      6.976      7.317        68        0         8.134   8.626
+  2016-12-03 04:13   1.33 d     6.783      7.839      7.470       145        2         8.021   8.340
+  2017-04-20 15:53   0.63 d     6.414      5.217      5.694        75        0         6.295   6.656
+  2017-04-21 12:00   2.79 d     2.151      2.014      2.066       333        1         2.164   2.219
+  the same noise, 40 fm s^-2 Hz^-1/2, hidden in all nine; 480 experiments
+    one stretch at a time, limit too low in 2.7, 2.1, 4.2, 3.1, 4.8, 4.6, 1.7, 3.5, 4.4 percent, on average 3.4
+    lowest limit quoted, computed for the lowest of nine: above the hidden noise in 97.3 +- 0.7 percent
+    lowest limit quoted, computed for one stretch: above the hidden noise in 73.1 +- 2.0 percent
+
+==============================================================================================================
+7. The scale of the control force
+==============================================================================================================
+  test tone of 2017-04-19 at 3.052 mHz, craft moving by 0.936 micrometers: true over recorded force 1.088 +- 0.005 if it acts 0.00 s late
+  test tone of 2017-04-19 at 3.052 mHz, craft moving by 0.936 micrometers: true over recorded force 1.000 +- 0.004 if it acts 1.30 s late
+  true force 9 percent stronger than recorded; the analysis does not know it
+  hidden  trials    recovered power      share left       limit above hidden   found  fitted  windows
+   1.755     480   1.0060 +- 0.0050   0.9989 +- 0.0021   100.0 +- 0.0 percent    1.01    0.00      333
+       8     480   1.0014 +- 0.0027   0.9993 +- 0.0005    99.8 +- 0.2 percent    1.00    0.00      333
+  true force 9 percent weaker than recorded; the analysis does not know it
+  hidden  trials    recovered power      share left       limit above hidden   found  fitted  windows
+   1.755     480   0.9969 +- 0.0049   0.9935 +- 0.0021   100.0 +- 0.0 percent    1.01    0.00      333
+       8     480   0.9926 +- 0.0027   0.9939 +- 0.0005    99.6 +- 0.3 percent    1.00    0.00      333
+  true force 1.3 s late; the analysis does not know it
+  hidden  trials    recovered power      share left       limit above hidden   found  fitted  windows
+   1.755     480   0.9999 +- 0.0049   0.9952 +- 0.0021   100.0 +- 0.0 percent    1.01    0.00      333
+       8     480   0.9954 +- 0.0027   0.9956 +- 0.0005    99.8 +- 0.2 percent    1.00    0.00      333
+
+==============================================================================================================
+8. The limit from these data alone
+==============================================================================================================
+  one stretch                                  2.164 fm s^-2 Hz^-1/2, power 4.68: Lambda > 2.01e+15 per kg and s, lambda > 3.36e-12 per s
+  lowest of nine                               2.219 fm s^-2 Hz^-1/2, power 4.92: Lambda > 1.91e+15 per kg and s, lambda > 3.19e-12 per s
+  the same with 1 percent for the calibration  2.241 fm s^-2 Hz^-1/2, power 5.02: Lambda > 1.87e+15 per kg and s, lambda > 3.13e-12 per s
+  the level itself                             2.066 fm s^-2 Hz^-1/2, power 4.27: Lambda = 2.20e+15 per kg and s
+
+==============================================================================================================
+9. Can the fit absorb flash noise through the motion of test mass 1?
+==============================================================================================================
+  2.143 mHz: recorded motion 4.26e-09 m Hz^-1/2. Flashes at the limit of the paper would move it by 6.84e-12, 0.16 percent of that
+  3.572 mHz: recorded motion 1.10e-08 m Hz^-1/2. Flashes at the limit of the paper would move it by 2.46e-12, 0.02 percent of that

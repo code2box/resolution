@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: To cite this work, please use the paper below.
+title: Resolution
+authors:
+  - name: code2box
+repository-code: https://github.com/code2box/resolution
+preferred-citation:
+  type: unpublished
+  title: A lower bound on the collapse rate of Poissonian hybrid gravity from LISA Pathfinder
+  authors:
+    - name: code2box
+  year: 2027
+  month: 1
+  notes: Draft, version 0.1
+  url: https://github.com/code2box/resolution/tree/main/papers/collapse-rate

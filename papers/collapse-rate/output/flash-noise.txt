@@ -1,0 +1,197 @@
+
+==============================================================================================================
+1. The field of a cube and the noise of two cubes
+==============================================================================================================
+  field at (0.21, -0.13, 0.37): -0.71649 in closed form, -0.71649 from the faces
+  mean square along one axis: 1.22217 (G density edge)^2, so 6.723e-08 m/s^2 rms; density 19808 kg/m^3
+  self-energy from the field, 3 <x g_x>: -0.94116 G density^2 edge^5; known value -0.94116
+  S x Lambda: 9.3773e-15 m^2 s^-4/kg from each cube's own flashes, 9.3966e-15 with the pull on the other cube (+0.21 percent); S x lambda = 1.5717e-41 m^2 s^-4
+  the scale: S = 4.89 G^2 density/(Lambda edge)
+
+==============================================================================================================
+2. The same noise, simulated flash by flash
+==============================================================================================================
+    1 to  10 mHz: 0.999 +- 0.021 times the formula
+   10 to 100 mHz: 0.998 +- 0.007 times the formula
+  100 to 500 mHz: 1.003 +- 0.003 times the formula
+
+==============================================================================================================
+3. Smearing: the noise of a cube relative to no smearing
+==============================================================================================================
+  length                 0.01 mm     0.05 mm      0.1 mm      0.3 mm        1 mm        3 mm       10 mm
+  both smeared            1.0000      1.0000      0.9999      0.9989      0.9889      0.9145      0.4734
+  flashes only            1.0000      1.0000      1.0000      0.9998      0.9983      0.9857      0.8724
+  pull only               1.0000      1.0000      0.9999      0.9991      0.9905      0.9255      0.5055
+
+==============================================================================================================
+4. The spectra of 13 noise runs and the 95 percent limit
+==============================================================================================================
+  number of periodograms, read off the error bars, and from the length of the run
+    run 3: 1.00 (1), 0.99 (1), 3.01 (3), 4.93 (5), 10.12 (10), 18.00 (18), 31.07 (31), 51.72 (52), 87.44 (87), 147.14 (147), 245.34 (245), 414.08 (410)
+    run 11: 2.01 (2), 2.01 (2), 3.96 (4), 8.01 (8), 13.97 (14), 23.82 (24), 42.28 (42), 69.60 (70), 117.70 (118), 198.97 (198), 330.30 (330), 551.54 (552)
+  one run alone: level .05; the quietest of 13 runs: level 0.00394 in each
+  run  start        days    periodograms   P at 2.1 and 3.6 mHz   pooled P   95% limit   as one of 13   Lambda (kg^-1 s^-1)   lambda (s^-1), one run
+    1  2016-03-21   5.3      241    404      39.294    41.628      40.756      43.536      45.358        2.16e+14              3.61e-13
+    2  2016-04-04   9.3      433    718      31.470    31.980      31.788      33.391      34.425        2.81e+14              4.71e-13
+    3  2016-05-16   3.2      147    245      21.137    20.488      20.731      22.572      23.801        4.16e+14              6.96e-13
+    4  2016-06-19   4.8      220    364      18.000    18.269      18.168      19.473      20.332        4.83e+14              8.07e-13
+    5  2016-07-17   2.8      125    213      18.584    18.352      18.438      20.213      21.406        4.65e+14              7.78e-13
+    6  2016-07-24   5.3      246    408      14.812    16.910      16.122      17.214      17.931        5.46e+14              9.13e-13
+    7  2016-09-28   2.8      126    213      13.336    11.087      11.920      13.065      13.834        7.19e+14              1.20e-12
+    8  2016-11-16   9.9      450    752       9.979    10.637      10.391      10.902      11.232        8.62e+14              1.44e-12
+    9  2016-12-26  18.5      852   1427       8.159     8.213       8.193       8.483       8.668        1.11e+15              1.85e-12
+   10  2017-02-14  13.3      614   1025       3.040     3.041       3.040       3.168       3.250        2.97e+15              4.96e-12
+   11  2017-05-18   4.3      199    330       2.683     2.680       2.681       2.884       3.019        3.26e+15              5.45e-12
+   12  2017-05-29   6.8      311    518       7.433     7.004       7.165       7.594       7.872        1.24e+15              2.07e-12
+   13  2017-06-08   8.6      397    666       6.820     6.306       6.498       6.839       7.060        1.37e+15              2.30e-12
+  spectra in (fm/s^2)^2/Hz. The least limit is that of run 11: 3.019, or 1.737 fm/s^2/sqrt(Hz)
+  with 1 percent for the calibration of the applied force: S < 3.079, or 1.755 fm/s^2/sqrt(Hz)
+  RESULT, 95 percent: Lambda > 3.052e+15 per kg and s, lambda > 5.104e-12 per s
+    no trial factor          S < 2.942, Lambda > 3.19e+15, lambda > 5.34e-12
+    February 2017 alone      S < 3.232, Lambda > 2.91e+15, lambda > 4.86e-12
+    published 1.74 +- 0.05   S < 3.321, Lambda > 2.83e+15, lambda > 4.73e-12
+    2.14 mHz alone, one of 26  S < 3.390, Lambda > 2.77e+15, lambda > 4.64e-12
+    3.57 mHz alone, one of 26  S < 3.223, Lambda > 2.92e+15, lambda > 4.88e-12
+    amplitudes too small by 0, 1, 2, 3, 5, 10 percent: lambda > 5.21e-12, 5.10e-12, 5.00e-12, 4.91e-12, 4.72e-12, 4.30e-12
+    central value of run 11: 2.681, Lambda = 3.50e+15; of February 2017: 3.040, 3.09e+15
+  noise power that goes with one fitted transient a day, percent, at 2.1 and 3.6 mHz: 0.14 0.14 (10, 20 s), 0.32 0.19 (40, 85 s), 0.34 0.19 (85, 86 s), 0.26 0.12 (100, 300 s), 0.12 0.04 (300, 900 s), 0.10 0.09 (20, 2000 s), 0.04 0.01 (1000, 3000 s)
+  flashes in the two cubes: 2.305e+27 lambda per second, 8.56e+32 lambda in run 11, 1.89e+34 lambda in all 94.9 days
+    run 11 contains a flash with a probability of 95 percent for lambda > 3.5e-33; at that rate a flash changes the velocity of its cube by 1.7 cm/s,
+    and a mass of 10 kg flashes 1.8 times a day; the star's bound for r_G = 50 um is 1.13e-15
+  coverage, no other noise in any run: the limit lies above the true level in 94.9 percent of 20000 trials
+  coverage, other noise as seen: the limit lies above the true level in 100.0 percent of 20000 trials
+  windows as in the mission, level 0.05000: the limit of one run lies below the true level in 5.00 +- 0.16 percent of 20000 trials
+  windows as in the mission, level 0.00394: the limit of one run lies below the true level in 0.43 +- 0.05 percent of 20000 trials
+
+==============================================================================================================
+5. The neutron star, X-rays and LIGO
+==============================================================================================================
+  lambda (1/s) from the star:  5.64e-10 at 1e-10 m, 5.64e-11 at 1e-09 m, 5.64e-13 at 1e-07 m, 5.64e-14 at 1e-06 m, 1.13e-15 at 5e-05 m
+  LISA Pathfinder / star:      9 at 100 nm, 90 at 1 um, 4524 at 50 um; equal at 11.1 nm
+    if at most 1 percent of the star's light were this heat: 45 at 50 um; equal at 1.1 um
+    noise of the test masses if lambda sat at the star's bound for r_G = 1e-07 m:    5.3 fm/s^2/sqrt(Hz)
+    noise of the test masses if lambda sat at the star's bound for r_G = 1e-06 m:   16.7 fm/s^2/sqrt(Hz)
+    noise of the test masses if lambda sat at the star's bound for r_G = 1e-05 m:   52.8 fm/s^2/sqrt(Hz)
+    noise of the test masses if lambda sat at the star's bound for r_G = 5e-05 m:  118.0 fm/s^2/sqrt(Hz)
+  X-rays, XENONnT: lambda < 1.13e-15 (r_C/nm)^5 per s; it meets the bound above at r_C = 5.38 nm, and the star's for r_G = r_C at 6.07 nm
+  X-rays, Majorana: lambda < 2.80e-13 (r_C/nm)^5 per s; it meets the bound above at r_C = 1.79 nm, and the star's for r_G = r_C at 2.42 nm
+    window for lambda: 5.1e-12 to 1.1e-10 per s at r_C = 10 nm, 5.1e-12 to 1.1e-05 per s at r_C = 100 nm, 5.1e-12 to 1.1e+00 per s at r_C = 1000 nm
+  requirement that a visible disk localize within 10 ms: lambda > 8.33e-10, 8.33e-10, 7.09e-09, 1.67e-07 at r_C = 0.01, 1, 10, 50 um; 163 times the bound above; with XENONnT r_C > 14.9 nm
+    below 0.095 nm, where the two limits meet, nuclei flash one by one: lambda < 0.97 m^-2 s^-1 r_C^2, or 1e-20 per s at 0.1 nm
+  shape of the profile, integral of |grad w|^2 in units of r^-5: Gaussian 0.03367, least 0.02292, exponential 0.15915; closed forms 0.03367, 0.02292, 0.15915
+    Gaussian     X-ray limit 1.000 times the Gaussian one, 1.13e-15 (r_C/nm)^5 per s: r_C > 5.38 nm, with the bound from raw telemetry 4.88 nm;
+                 with the star and r_G = r_C 6.07 nm; with germanium 1.79 nm; with the visible disk 14.9 nm
+    least        X-ray limit 1.469 times the Gaussian one, 1.66e-15 (r_C/nm)^5 per s: r_C > 4.99 nm, with the bound from raw telemetry 4.52 nm;
+                 with the star and r_G = r_C 5.69 nm; with germanium 1.65 nm; with the visible disk 13.8 nm
+    exponential  X-ray limit 0.212 times the Gaussian one, 2.39e-16 (r_C/nm)^5 per s: r_C > 7.35 nm, with the bound from raw telemetry 6.66 nm;
+                 with the star and r_G = r_C 7.86 nm; with germanium 2.44 nm; with the visible disk 20.4 nm
+  raw telemetry alone, 2.241 fm/s^2/sqrt(Hz): Lambda > 1.871e+15, lambda > 3.130e-12, 1.63 times below the bound of part 4; equal to the star's at 18.0 nm;
+    5.5, 55 and 2774 times the star's at 100 nm, 1 um and 50 um
+  LIGO Livingston, third run, 36.5 Hz: own field 4.43e-08 m/s^2 rms, noise 2.32e-15 m/s^2/sqrt(Hz): Lambda > 7.3e+13, lambda > 1.2e-13 (42 times below LISA Pathfinder)
+
+==============================================================================================================
+6. What was left out, and what the result assumes
+==============================================================================================================
+  tungsten beside the cubes: at least 1.27e-15/Lambda, 13.5 percent more; with it Lambda > 3.46e+15, lambda > 5.79e-12
+  housings, 5 mm thick, half as dense as the cubes, 4 mm away: 35 percent more
+  kick of the localization itself, at most hbar/(2 r_C) per flash: for r_C = 1e-10 m 5.7e-02 percent of the noise
+  kick of the localization itself, at most hbar/(2 r_C) per flash: for r_C = 5e-09 m 2.3e-05 percent of the noise
+  a gold nucleus smeared over 0.1 nm: field up to 4.7e-16 m/s^2, against 6.7e-08 for the cube
+  bare nuclei without any smearing, balls of 7.0 fm, each pulled by its own flashes only: 8.8 times the noise of the whole cubes, so lambda > 4.5e-11
+    earlier limits on this coefficient, for nuclei of 1 fm: 0.1 kg s (Oppenheim et al. 2023) is lambda > 8.4e-27, 1e-16 kg s (Janse et al. 2024) is lambda > 8.4e-12
+    with the flashes smeared over r_C this part equals that of the whole cube at r_C = 1.7e-14 m
+  flashes in one cube: 5.9e+15 per s; each gives it 1.1e-23 m/s
+  gravity that lags by an exponential time t: a torque at 9.8 mHz loses 2 percent for t = 3.3 s, and the noise at 3.6 mHz then falls by 0.5 percent; ten times less noise at 2 mHz needs t = 4 minutes
+  recoil on the matter that flashes: a sphere of 17.2 g on the ground gets 957 nm/s^2/sqrt(Hz) at the bound of part 4, 957 times the noise of a superconducting gravimeter; less than that needs lambda > 4.7e-06
+  flashes as regular as a clock in every cell: noise left with 1, 2, 4, 8 cells along the edge: 1.0000, 0.3098, 0.0869, 0.0227; ten times less needs cells of 12 mm
+  coherence that a small object in two places loses with each of its flashes, at a distance of 1, 2, 3, 4, 5 r_C: 0.12, 0.39, 0.68, 0.86, 0.96
+  superpositions wider than the object and several r_C lose their coherence at the rate Lambda m
+    1e-14 kg for 2.5 s   Lambda m > 3.1e+01 per s, at least 7.6e+01 flashes on average
+    1e10 u for 100 s     Lambda m > 5.1e-02 per s, at least 5.1e+00 flashes on average
+    170,000 u for 12 ms  Lambda m > 8.6e-07 per s, at least 1.0e-08 flashes on average
+    one flash on average: mass x time = 3.3e-16 kg s
+
+==============================================================================================================
+7. A sphere in two places
+==============================================================================================================
+  shift/diameter    integral over the overlap    x^2 (1-x)^4 (4+x)/10    closed form as printed in 2025    ratio    integral with three slips
+           0.001                  3.9850e-07              3.9850e-07                        2.3482e-06     5.89                   2.3482e-06
+           0.050                  8.2469e-04              8.2469e-04                        5.1688e-03     6.27                   5.1688e-03
+           0.100                  2.6900e-03              2.6900e-03                        1.9755e-02     7.34                   1.9755e-02
+           0.300                  9.2919e-03              9.2919e-03                        2.5322e-01    27.25                   2.5322e-01
+           0.600                  4.2394e-03              4.2394e-03                        1.4277e+00    336.76                   1.4277e+00
+  small shifts: K = (2/5) x^2, which is D^2 S_F/(4 hbar^2) with S_F = 2 M <g^2>/Lambda and <g^2> = (G M/R^2)^2/5
+
+==============================================================================================================
+8. The X-ray limit in matter made of atoms
+==============================================================================================================
+  cubic lattice with the density of liquid xenon, spacing 0.42 nm: exact product of the gradients of sqrt(mu) over that in a uniform density
+    r_C =  0.10 nm: same atom 0.792508, atoms half a spacing apart 0.727303, a spacing apart 1.272998
+    r_C =  0.21 nm: same atom 1.002944, atoms half a spacing apart 0.997571, a spacing apart 1.005492
+    r_C =  0.42 nm: same atom 1.000000, atoms half a spacing apart 1.000000, a spacing apart 1.000000
+    r_C =  1.80 nm: same atom 1.000000, atoms half a spacing apart 1.000000, a spacing apart 1.000000
+    r_C =  5.40 nm: same atom 1.000000, atoms half a spacing apart 1.000000, a spacing apart 1.000000
+    at 5.4 nm one atom makes up 0.003 percent of the density at its place; atoms placed at random would vary it by 0.3 percent
+  spectrum of XENONnT, simplified for large r_C, against the full expression (Piscicchia et al. 2024), 1 to 140 keV
+    r_C = 11.50 nm: differs by at most 0.07 percent, at 1.0 keV
+    r_C =  5.38 nm: differs by at most 0.32 percent, at 1.0 keV
+    r_C =  1.79 nm: differs by at most 2.93 percent, at 1.0 keV
+
+==============================================================================================================
+9. The GRW model with gravitating flashes
+==============================================================================================================
+  electrons: 3.464e-28 (lambda/r_C^2) dE/E photons per second each; 30 for each atom of enriched germanium give 0.0368 /(kg day) at 5.15e-06 (published limit 0.0368)
+  the customary values, 1e-16 per s and 100 nm, exceed the limit from germanium 1942 times
+    with the bound of part 4, equal rates: r_C > 1.00 mm; rates in proportion to the mass: r_C > 23 um
+  electrons knocked out of atoms, K shell of germanium: this formula over the calculation of Pearle et al. 1.28 at 11.1 keV, 1.31 at 12.0 keV, 1.24 at 16.0 keV
+  all events in xenon at 20 keV from flashes: rate of one electron over r_C^2 < 7.80e-10; the customary values exceed this 1.3e+07 times
+    with the bound of part 4, equal rates: r_C > 8.1 cm; rates in proportion to the mass: r_C > 1.89 mm
+  the flash must be shorter than hbar/E: 3.3e-20 s at 20 keV
+  smearing by s takes 2 percent from the finest pattern of Lee et al. for s = 44 um
+  at r_C = 1.89 mm this pattern keeps 5.7e-09 of its signal; fits to the data allow r_C < 60 to 89 um
+    equal rates, r_C = 89 um: 36 events per keV, kg and day at 20 keV, 8.32e+05 times the measured rate
+    rates in proportion to the mass, r_C = 89 um: 0.02 events per keV, kg and day at 20 keV, 453 times the measured rate
+    the same with the bound from raw telemetry: rates in proportion to the mass need r_C > 1.48 mm, where the pattern keeps 8.9e-06 of its signal
+  the star in place of the bound of part 4: lambda > 5.6e-05 for a pull smeared over 1 fm; at 50 um equal rates still need r_C > 1.2 mm,
+    and rates in proportion to the mass leave no r_C below 89 um if r_G < 5.0 um
+
+==============================================================================================================
+10. The data of the two figures
+==============================================================================================================
+figure 1
+mHz ten tenlow tenhigh eleven elevenlow elevenhigh
+0.018 62.0800 9.1942 12.1916 149.0800 42.6538 80.0731
+0.036 21.2700 3.1501 4.1771 20.2990 5.8153 10.9287
+0.06 16.1800 1.8443 2.2757 39.0930 8.3389 12.8719
+0.1 8.3560 0.7475 0.8782 10.7610 1.6794 2.2662
+0.1667 5.4070 0.3765 0.4258 7.8655 0.9542 1.1952
+0.2778 3.5650 0.1930 0.2122 4.0789 0.3868 0.4593
+0.463 2.6700 0.1122 0.1207 3.2387 0.2347 0.2669
+0.7716 2.2920 0.0752 0.0795 2.4607 0.1407 0.1555
+1.286 1.8760 0.0479 0.0500 1.7792 0.0790 0.0854
+2.143 1.7440 0.0346 0.0358 1.6394 0.0565 0.0599
+3.572 1.7440 0.0269 0.0276 1.6380 0.0441 0.0461
+5.954 1.7550 0.0210 0.0214 1.6384 0.0343 0.0355
+9.923 1.8410 0.0171 0.0174 1.8579 0.0299 0.0308
+16.54 2.1440 0.0155 0.0156 2.2479 0.0284 0.0291
+27.56 3.1700 0.0177 0.0179 3.3438 0.0327 0.0332
+figure 2
+r pathfinder
+1e-10 5.1042e-12
+1.0000e-04 5.1036e-12
+1.3335e-04 5.1032e-12
+1.7783e-04 5.1023e-12
+2.3714e-04 5.1009e-12
+3.1623e-04 5.0983e-12
+4.2170e-04 5.0937e-12
+5.6234e-04 5.0857e-12
+7.4989e-04 5.0718e-12
+1.0000e-03 5.0476e-12
+1.3335e-03 5.0061e-12
+1.7783e-03 4.9356e-12
+2.3714e-03 4.8178e-12
+3.1623e-03 4.6256e-12
+4.2170e-03 4.3221e-12
+5.6234e-03 3.8651e-12
+7.4989e-03 3.2236e-12
+1.0000e-02 2.4162e-12

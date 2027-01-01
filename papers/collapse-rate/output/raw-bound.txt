@@ -1,0 +1,67 @@
+
+==============================================================================================================
+1. The noise in pieces of eight hours, fm s^-2 Hz^-1/2
+==============================================================================================================
+  start (UTC)         2.143 mHz  3.572 mHz  together  transients
+  2017-04-20 16:00       7.37       4.41      5.68       0
+  2017-04-21 00:00       6.54       5.19      5.73       0
+  2017-04-21 08:00       2.39       2.14      2.23       1   quiet days
+  2017-04-21 16:00       1.99       2.06      2.04       0   quiet days
+  2017-04-22 00:00       1.83       2.11      2.01       0   quiet days
+  2017-04-22 08:00       2.73       2.36      2.50       0   quiet days
+  2017-04-22 16:00       2.38       1.97      2.13       0   quiet days
+  2017-04-23 00:00       too little is left after the cuts        1
+  2017-04-23 08:00       2.21       2.05      2.11       0   quiet days
+  2017-04-23 16:00       2.29       2.08      2.16       0   quiet days
+  2017-04-24 00:00       2.24       1.95      2.06       0   quiet days
+  2017-04-24 08:00       7.96       5.76      6.66       2
+  2017-04-24 16:00       6.56       5.11      5.68       2
+  together, on the quiet days: 2.01 to 2.50
+  largest transients from 2017-04-21 07:00 to 2017-04-24 09:00: 2017-04-21 08:00 (60 sigma), 2017-04-23 03:28 (32 sigma), 2017-04-24 07:59 (56 sigma)
+
+==============================================================================================================
+2. The limit if the stretch began or ended at another time
+==============================================================================================================
+  2017-04-21 12:00 to 2017-04-24 07:00: level 2.0658, limit as the lowest of nine 2.2190, lambda > 3.129e-12 per s
+    start -4 h, end +0 h: level 2.060, limit 2.210, lambda > 3.16e-12,  +0.8 percent
+    start -4 h, end -2 h: level 2.066, limit 2.220, lambda > 3.13e-12,  -0.1 percent
+    start -4 h, end -4 h: level 2.082, limit 2.240, lambda > 3.07e-12,  -1.8 percent
+    start -4 h, end -8 h: level 2.102, limit 2.265, lambda > 3.00e-12,  -4.0 percent
+    start -2 h, end +0 h: level 2.052, limit 2.202, lambda > 3.18e-12,  +1.6 percent
+    start -2 h, end -2 h: level 2.055, limit 2.208, lambda > 3.16e-12,  +1.0 percent
+    start -2 h, end -4 h: level 2.070, limit 2.227, lambda > 3.11e-12,  -0.7 percent
+    start -2 h, end -8 h: level 2.081, limit 2.244, lambda > 3.06e-12,  -2.2 percent
+    start +0 h, end +0 h: level 2.066, limit 2.219, lambda > 3.13e-12,  +0.0 percent
+    start +0 h, end -2 h: level 2.065, limit 2.221, lambda > 3.12e-12,  -0.2 percent
+    start +0 h, end -4 h: level 2.072, limit 2.231, lambda > 3.10e-12,  -1.0 percent
+    start +0 h, end -8 h: level 2.087, limit 2.253, lambda > 3.04e-12,  -3.0 percent
+    start +2 h, end +0 h: level 2.094, limit 2.252, lambda > 3.04e-12,  -2.9 percent
+    start +2 h, end -2 h: level 2.097, limit 2.259, lambda > 3.02e-12,  -3.5 percent
+    start +2 h, end -4 h: level 2.111, limit 2.276, lambda > 2.97e-12,  -5.0 percent
+    start +2 h, end -8 h: level 2.112, limit 2.284, lambda > 2.95e-12,  -5.6 percent
+    start +4 h, end +0 h: level 2.132, limit 2.296, lambda > 2.92e-12,  -6.6 percent
+    start +4 h, end -2 h: level 2.139, limit 2.306, lambda > 2.90e-12,  -7.4 percent
+    start +4 h, end -4 h: level 2.144, limit 2.315, lambda > 2.87e-12,  -8.2 percent
+    start +4 h, end -8 h: level 2.154, limit 2.333, lambda > 2.83e-12,  -9.5 percent
+  limits from 2.202 to 2.333: lambda > 2.83e-12 to 3.18e-12, -10 to +2 percent
+
+==============================================================================================================
+3. The limit if the true control force were stronger or weaker than recorded
+==============================================================================================================
+  0.91 times the recorded force: level 2.0726 (+0.33 percent), limit 2.2263, lambda > 3.109e-12 (-0.7 percent)
+  1.09 times the recorded force: level 2.0618 (-0.19 percent), limit 2.2147, lambda > 3.141e-12 (+0.4 percent)
+
+==============================================================================================================
+4. The limit with an allowance for more stretches than nine
+==============================================================================================================
+  lowest of   1: limit 2.1636, lambda > 3.291e-12 (+5.2 percent)
+  lowest of   9: limit 2.2190, lambda > 3.129e-12 (+0.0 percent)
+  lowest of  30: limit 2.2445, lambda > 3.058e-12 (-2.3 percent)
+  lowest of 100: limit 2.2678, lambda > 2.996e-12 (-4.3 percent)
+  from hidden-signal.c: 2.1636 for one stretch, 2.2190 for the lowest of nine
+
+==============================================================================================================
+5. How much of a relative acceleration shows in the control force
+==============================================================================================================
+  2.143 mHz: 12.8 percent; coherence of the recorded force with the distance 0.995
+  3.572 mHz: 0.9 percent; coherence of the recorded force with the distance 0.985

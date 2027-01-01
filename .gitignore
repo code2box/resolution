@@ -1,0 +1,6 @@
+# Downloaded telemetry (2.2 GB)
+telemetry/
+*.fits
+*.part
+
+__pycache__/

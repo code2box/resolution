@@ -1,0 +1,1101 @@
+% Compile with pdflatex (twice) or tectonic. No other file is needed. The numbers of the test with injected signals (its section,
+% figure, appendix and table) are printed by hidden-signal.py (hidden-signal.txt), those on the choice of the days and on the
+% control force by raw-bound.py (raw-bound.txt), all others by flash-noise.py (flash-noise.txt).
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype,booktabs,xcolor,caption,authblk,titling}
+\usepackage{pgfplots,pgfplotstable}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{groupplots}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks]{hyperref}
+
+\definecolor{accent}{HTML}{1757AC}
+\definecolor{dark}{HTML}{3C3F45}
+\definecolor{mid}{HTML}{7D828B}
+\definecolor{pale}{HTML}{E4E6EA}
+\definecolor{tint}{HTML}{DCE7F5}
+\hypersetup{allcolors=accent,
+  pdftitle={A lower bound on the collapse rate of Poissonian hybrid gravity from LISA Pathfinder}}
+\captionsetup{font=small,labelfont=bf,margin=6mm}
+\setlength{\bibsep}{2pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\droptitle}{-16mm}
+\renewcommand{\Affilfont}{\normalfont\small}
+
+\newcommand{\unit}[1]{\,\mathrm{#1}}
+\newcommand{\rC}{r_{C}}
+\newcommand{\rG}{r_{G}}
+\newcommand{\mzero}{m_{0}}
+\newcommand{\asd}{\mathrm{fm\,s^{-2}/\sqrt{Hz}}}
+\newcommand{\psd}{\mathrm{(fm\,s^{-2})^{2}/Hz}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\state}{\hat{\varrho}}
+\newcommand{\bx}{\boldsymbol{x}}
+\newcommand{\by}{\boldsymbol{y}}
+
+\title{\textbf{A lower bound on the collapse rate of Poissonian\\ hybrid gravity from LISA Pathfinder}}
+\author{code2box}
+\date{\small Draft, version 0.1, 1 January 2027}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+If gravity is classical and comes from random collapses of quantum matter, a freely falling body is shaken by its own gravity. Each
+collapse, or flash, gives all matter an impulse toward it. The forces between the parts of a body cancel on average, but not flash
+by flash. The rarer the flashes, the stronger each impulse must be to reproduce Newton's law, and the greater the resulting noise.
+We calculate this noise in the Gravitational Poissonian Spontaneous Localization model and show that for bodies much larger than
+its two smearing lengths it depends on neither. For the two cubes of LISA Pathfinder, of density $\rho$ and edge $L$, the relative
+acceleration has white noise with the one-sided spectral density $4.90\,G^{2}\mzero\rho/(\lambda L)$, where $\mzero$ is the proton
+mass and $\lambda$ the collapse rate. Assuming independent, instantaneous flashes, the published spectra of 13 noise runs give
+$\lambda>5.1\times10^{-12}\unit{s^{-1}}$ at a nominal confidence of 95\%. Raw telemetry from another part of the mission gives
+$\lambda>3.1\times10^{-12}\unit{s^{-1}}$ on its own, with an analysis that recovered injected white noise to within 1\% of its
+power. Both bounds hold throughout the range of smearing lengths allowed by tests of Newton's law. The first is stronger than the
+bound from neutron-star heating for gravitational smearing lengths above 11\,nm, by factors of 9 at 100\,nm and 4500 at
+50\,$\upmu$m.
+\end{abstract}
+
+\section{Introduction}
+
+Whether gravity must be quantized is an open experimental question \cite{bose,marletto}. Theories in which the
+gravitational field stays classical while matter is quantum can be consistent only if the coupling between the two is
+stochastic \cite{kafri,tilloy16,tilloy17,opp23x,galley}. The price is noise. It heats matter, shakes test masses and
+destroys superpositions, so existing data can test these hybrid theories \cite{opp23n,janse,fabiano}, and dedicated
+experiments have been proposed \cite{angeli}.
+
+In one class of hybrid theories the field is sourced by the collapses of a spontaneous collapse model \cite{grw,bassi13}.
+A collapse is centered at a point in space and time, called a flash, and a flash acts as a mass that exists for an
+instant. Tilloy built such a theory on the model of Ghirardi, Rimini and Weber (GRW) \cite{tilloy18}. In the Gravitational
+Poissonian Spontaneous Localization (GPSL) model of Piccione and Bassi \cite{pic24,pic25a,pic26}, flashes occur at random
+with a rate proportional to the mass density. Each flash gives all matter an impulse toward it, and on average the impulses
+add up to Newton's law. In a space without matter there are no flashes, and the field vanishes exactly \cite{pic25a}.
+
+Such a model constrains its collapse rate $\lambda$ from both sides. Flashes localize matter and thereby heat it, which
+bounds $\lambda$ from above, as in any collapse model \cite{carl22}. But the average pull is fixed by Newton's constant,
+so rarer flashes must pull harder. The impulse of one flash scales as $1/\lambda$, and so does the noise of all of them.
+The allowed rates are, in Tilloy's words, ``experimentally falsifiable from below'' \cite{tilloy18}. Piccione
+and Bassi noted the same for the GPSL model \cite{pic25a}, and Oppenheim \emph{et al} found such a trade-off between
+decoherence and noise for a wide class of hybrid theories \cite{opp23n}. The first observational lower bound on the rate of the GPSL model comes from the coldest known neutron star, PSR~J2144$-$3933
+\cite{guillot}. The impulses would heat its matter, and its low temperature requires \cite{pic26}
+\begin{equation}
+\lambda\;\ge\;\lambda_{\rm NS}(\rG)=5.6\times10^{-13}\unit{s^{-1}}\left(\frac{100\unit{nm}}{\rG}\right),
+\label{eq:star}
+\end{equation}
+where $\rG$ is the length over which the pull of a flash is smeared. This holds for the profile that heats least, and a Gaussian
+gives 5\% more. The bound weakens as $\rG$ grows. How large $\rG$ can be follows from tests of Newton's law at short distances
+\cite{lee,tan}. The mean pull between two particles is smeared over $(\rC^{2}+\rG^{2})^{1/2}$. For Gaussian profiles, two
+preprints that fit such a force to the data of Ref.~\cite{lee} limit this length to about 50\,$\upmu$m \cite{caponi,vourch}. A
+simple estimate agrees. The finest pattern of holes in that experiment repeats 120 times around a disk of 52\,mm diameter, so its
+torque has wave numbers $k\ge4.6\unit{mm^{-1}}$. A smearing over $s$ reduces it by the factor $\exp(-k^{2}s^{2}/2)$, which is a
+loss of at least 2\% for $s=44\,\upmu$m, whereas the data agree with Newton's law at the percent level.
+
+Higher rates follow if the collapses must also explain why visible objects are never found in two places. A graphene disk with a
+radius of 10\,$\upmu$m localizes within 10\,ms, which is about what the human eye can resolve, only if
+$\lambda>8\times10^{-10}\unit{s^{-1}}$ \cite{pic25b}. How fast objects must localize is debatable, as the authors of the model
+stress \cite{pic25b,pic26}. We use only observations here.
+
+Piccione noted that data from detectors, LISA Pathfinder among them, give lower bounds as well, but expected these to be weaker
+by orders of magnitude, because the test bodies are so much less dense than a neutron star \cite{pic26}.
+
+We show that the opposite holds for $\rG>11$\,nm. Heating adds the squares of the impulses of single particles. Most of it
+comes from particles within a few $\rG$ of a flash, hence the factor $1/\rG$ in Eq.~(\ref{eq:star}). The center of mass of
+a body responds to the sum of the impulses instead. The strong impulses close to a flash cancel in this sum, since the
+matter around the flash is pulled in from all sides. What remains is set by the gravitational field of the body as a whole,
+and $\rG$ drops out. An extended body is thus shaken by the flashes of its own matter. This noise grows with the density of
+the body, and shielding does not help, since the source is the body itself.
+
+LISA Pathfinder measured the relative acceleration of two free-falling cubes of 1.9\,kg with a noise of
+$1.7\,\asd$ \cite{arm16,arm18,arm24}. The mission has been used to bound collapse rates from above
+\cite{carl16,helou,alta,pic25b,dai} and to test other hybrid theories \cite{janse,fabiano,oppsaj,bracc}. In theories with
+continuous noise instead of flashes, the smearing also drops out of the least possible noise of a large body. That noise is fixed
+by $\hbar$, $G$ and the density and mass of the body, and its amplitude lies about five orders of magnitude below the measured
+one \cite{caponi,bracc}.
+
+The work closest to ours concerns theories in which the field jumps where there is mass. Oppenheim \emph{et al} derived the
+force noise of a composite body in a general form and limited it with a torsion-balance experiment \cite{opp23n}. Such a limit
+amounts to a lower bound on the rate of the jumps, in our notation $\lambda\gtrsim8\times10^{-27}\unit{s^{-1}}$. Janse \emph{et
+al} evaluated many experiments in the same way and obtained $\lambda\gtrsim8\times10^{-12}\unit{s^{-1}}$ from those on Earth
+\cite{janse}. By their estimate LISA Pathfinder does four orders of magnitude better still. They left it out of this conservative
+limit, because it measures a relative acceleration, and because the noise of that theory may depend on the local gravitational
+potential, which the derivation takes to be that of the Earth. Both papers treat matter as bare nuclei with a radius of about 1\,fm and keep only the pull of each nucleus on itself. For
+nuclei of their true size the cubes of the mission would give $\lambda>4.5\times10^{-11}\unit{s^{-1}}$ in this way. But this part
+of the noise vanishes once the flashes are spread over much more than a nucleus, as the data require in the GPSL model
+(Section~\ref{sec:consequences}). What remains is the pull of the whole body on itself, which both papers neglect. It gives a
+bound that is not stronger but holds whatever the smearing. To our knowledge, neither the mission nor any other instrument on or
+near Earth has been used before to bound the rate of a model with smeared flashes from below.
+
+Section~\ref{sec:noise} derives the noise. Section~\ref{sec:data} obtains an upper limit on any stationary white noise from
+the published spectra of the mission and tests the method on raw telemetry. Section~\ref{sec:result} gives the bound, and a second
+one from the raw telemetry alone. Sections~\ref{sec:assumptions} and \ref{sec:consequences} discuss the assumptions behind them and
+their consequences.
+
+\section{Acceleration noise of an extended body}\label{sec:noise}
+
+\subsection{The model}
+
+The state $\state$ of the GPSL model obeys \cite{pic25a,pic26}
+\begin{equation}
+\frac{\dd\state}{\dd t}=-\frac{i}{\hbar}[\hat H,\state]+\frac{\lambda}{\mzero}\int\!\dd^{3}x\left(
+\hat U_{G}(\bx)\sqrt{\hat\mu_{\rC}(\bx)}\,\state\,\sqrt{\hat\mu_{\rC}(\bx)}\,\hat U_{G}^{\dagger}(\bx)
+-\frac12\bigl\{\hat\mu_{\rC}(\bx),\state\bigr\}\right),
+\label{eq:master}
+\end{equation}
+\begin{equation}
+\hat U_{G}(\bx)=\exp\left[\frac{iG\mzero}{\lambda\hbar}\int\!\dd^{3}y\,\frac{\hat\mu_{\rG}(\by)}{|\bx-\by|}\right].
+\label{eq:unitary}
+\end{equation}
+Here $\hat H$ is the Hamiltonian without gravity, $\mzero$ is the proton mass, and
+$\hat\mu_{r}(\bx)=\sum_{j}m_{j}\,w_{r}(\bx-\hat{\boldsymbol q}_{j})$ is the mass density smeared with a normalized profile
+$w_{r}$ of standard deviation $r$ along each axis. Flashes occur at $\bx$ with the rate density
+$(\lambda/\mzero)\langle\hat\mu_{\rC}(\bx)\rangle$, so a body of mass $M$ flashes $\lambda M/\mzero$ times per second. The
+operator $\sqrt{\hat\mu_{\rC}}$ localizes the matter that flashed. The operator $\hat U_{G}$ lets the flash pull on all
+matter, including the matter it belongs to. The lengths $\rC$ and $\rG$ may differ, and the model leaves the shapes of the
+profiles open \cite{pic26}. They do not enter our result.
+
+\subsection{The impulse of a flash}
+
+Consider a body $A$ whose mass density $\mu_{A}$ is well defined on the scale over which its gravitational field varies. A
+flash at $\bx$ changes the momentum of particle $j$ by $\hbar$ times the gradient of the phase in Eq.~(\ref{eq:unitary})
+with respect to $\boldsymbol q_{j}$. Summed over the particles of $A$, this gives
+\begin{equation}
+\Delta\boldsymbol P_{A}(\bx)=-\frac{\mzero}{\lambda}\,\boldsymbol g_{A}(\bx),\qquad
+\boldsymbol g_{A}(\bx)=G\int\!\dd^{3}y\,\mu_{A}(\by)\,\frac{\by-\bx}{|\by-\bx|^{3}},
+\label{eq:impulse}
+\end{equation}
+where $\boldsymbol g_{A}$ is the field that $A$ itself produces at the place of the flash, with $\mu_{A}$ smeared over
+$\rG$. A flash acts like a mass that is present for an instant and whose integral over time is $\mzero/\lambda$.
+
+Multiplying Eq.~(\ref{eq:impulse}) by the rate density of all flashes and integrating gives the mean force on $A$,
+\begin{equation}
+\boldsymbol F_{A}=-\int\!\dd^{3}x\,\mu(\bx)\,\boldsymbol g_{A}(\bx),
+\label{eq:mean}
+\end{equation}
+where $\mu$ is the mass density of all matter, smeared over $\rC$. This is Newton's law: the force on $A$ is opposite to the
+force that $A$ exerts on all matter. The flashes in $A$ itself drop out of the mean, because the forces between the parts of
+$A$ cancel in pairs.
+
+\subsection{The noise}\label{sec:force}
+
+The flashes in $A$ itself do not drop out of the fluctuations. The flashes are independent events, so by Campbell's theorem the one-sided
+spectral density of the force along $x$ is twice their rate times the mean square of the impulse,
+\begin{equation}
+S_{F}=\frac{2\mzero}{\lambda}\int\!\dd^{3}x\,\mu(\bx)\,g_{A,x}(\bx)^{2}.
+\label{eq:force}
+\end{equation}
+Without smearing this is the noise that Oppenheim \emph{et al} derived for their local discrete models \cite{opp23n}, and
+$\mzero/(2\lambda)$ takes the place of their diffusion coefficient $l_{\rm P}^{3}D_{2}/m_{\rm P}$.
+The spectrum is white. The noise is Gaussian as well if the data contain many flashes. At the bound derived below, each test
+mass of LISA Pathfinder flashes $6\times10^{15}$ times per second. Much rarer flashes are discussed in
+Section~\ref{sec:result}. At frequencies far below its vibrations a body responds as a whole, so an isolated body of mass $M$
+has the acceleration noise
+\begin{equation}
+S_{a}=\frac{2\mzero\langle g_{x}^{2}\rangle}{\lambda M},
+\label{eq:single}
+\end{equation}
+where $\langle g_{x}^{2}\rangle$ is the average over its mass of the squared $x$ component of its own field. Since this
+field is of order $G\rho L$ for a body of size $L$ and density $\rho$, the noise scales as $G^{2}\mzero\rho/(\lambda L)$. The
+smearing lengths do not appear as long as they are much smaller than $L$. For a rigid ball, Piccione and Bassi derived the
+equivalent quantity, the rate at which its own gravity destroys its spatial coherence \cite{pic25a}. Appendix~\ref{app:ball}
+shows the connection.
+
+In applying Eq.~(\ref{eq:force}) we leave out three contributions. The first two can only add to the noise, and the third is
+negligible. Here and below, percentages of noise refer to its spectral density.
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item \emph{Flashes in the apparatus.} The most important ones are in the housings, which enclose the test masses with gaps
+of 3 to 4\,mm \cite{arm24}. The steady pulls of opposite walls cancel, but the impulses of single flashes do not. Walls with
+a thickness of 5\,mm and half the density of the test masses, for example, would add about a third to the noise.
+\item \emph{The localization.} The operator $\sqrt{\hat\mu_{\rC}}$ broadens the distribution of momentum. This adds to the
+variance caused by the impulse without interference, since the two come from the modulus and the phase of the same function
+of the positions. For a Gaussian profile the momentum variance along $x$ grows by at most
+$(\lambda/\mzero)\,\hbar^{2}M/(4\rC^{2})$ per unit time. At the bound derived below this is less than 0.06\% of the total
+for $\rC\ge0.1$\,nm.
+\item \emph{The atomic structure.} Near a gold nucleus the field deviates from the smooth field of the body by at most
+$5\times10^{-16}\unit{m\,s^{-2}}$ for $\rG\ge0.1$\,nm. This is eight orders of magnitude less than the smooth field. If the
+pull is smeared less, flashes next to a nucleus pull harder, which can only add to the noise (Section~\ref{sec:grw}).
+\end{itemize}
+The lower bound on $\lambda$ derived below is therefore conservative.
+
+\subsection{Two cubes}
+
+The test masses of LISA Pathfinder are cubes of a gold--platinum alloy with $M=1.928$\,kg and $L=46$\,mm. Their centers are
+376\,mm apart along $x$ \cite{arm24,boil}. For their relative acceleration the effects of each flash on the two cubes are
+subtracted,
+\begin{equation}
+S_{\Delta a}=\frac{2\mzero}{\lambda M^{2}}\int\!\dd^{3}x\,\mu(\bx)\bigl[g_{1,x}(\bx)-g_{2,x}(\bx)\bigr]^{2}.
+\label{eq:pair}
+\end{equation}
+With the closed form for the field of a cube (Appendix~\ref{app:cube}) the flashes in both cubes give
+\begin{equation}
+S_{\Delta a}=4.90\,\frac{G^{2}\mzero\rho}{\lambda L}=\frac{1.572\times10^{-41}\unit{m^{2}\,s^{-4}}}{\lambda},\qquad
+\sqrt{S_{\Delta a}}=1.25\,\asd\left(\frac{10^{-11}\unit{s^{-1}}}{\lambda}\right)^{1/2}.
+\label{eq:cubes}
+\end{equation}
+The own fields of the cubes account for 4.89 of the coefficient, and the pull on the other cube for the rest. A simulation
+flash by flash agrees with Eq.~(\ref{eq:cubes}) within its statistical error of 0.3\% (Appendix~\ref{app:cube}).
+
+\section{The noise of LISA Pathfinder}\label{sec:data}
+
+\subsection{The published spectra}\label{sec:spectra}
+
+The mission flew two such cubes in one spacecraft, until April 2017 near the Lagrange point L1. A laser interferometer measured their distance
+along $x$. The relative acceleration $\Delta g(t)$ follows from it once the known control force and the separately measured
+effects of the motion of the spacecraft are subtracted \cite{arm24}. The measured acceleration is calibrated by the wavelength
+of the laser and the clock on board. The control force was calibrated against it, and this calibration was stable to better
+than 1\% \cite{arm24}. Isolated force transients, about one per day, were fitted and subtracted \cite{arm22,arm24}. The final analysis of
+the collaboration shows the amplitude spectral density of $\Delta g$ for 13 runs without deliberate disturbance, each longer
+than 2.5 days, between March 2016 and June 2017 \cite{arm24}. The spectra are flat between about 1 and 10\,mHz. The level of
+this plateau fell during the mission, as the residual gas around the cubes thinned out, and it followed the temperature.
+The collaboration attributes it to the impacts of the gas.
+
+We need no model of the gas. Flash noise is white, stationary and the same in every run. Whatever the plateau consists of,
+it is an upper limit on $S_{\Delta a}$.
+
+The spectral estimates of the collaboration are averages $\Pi$ over $n$ periodograms of half-overlapping stretches of data.
+Given the true spectral density $S$, the quantity $n\Pi/S$ follows a gamma distribution with the shape parameter $n$. The
+figures show the median and the central 68.3\% of the posterior distribution of $S$, for a prior proportional to $1/S$, at 15
+frequencies whose estimates are correlated by less than 5\% \cite{arm24}. These three numbers therefore determine both $n$ and $\Pi$. For 12 runs we read
+them from the vector graphics in the source files of the arXiv version of Ref.~\cite{arm24}. The values of $n$ found in this
+way agree with the number of stretches that fit into each run. For run 11 at the two frequencies used below, for example,
+they are 199.0 and 330.3, against 198 and 330. The figure of run 10 had been published earlier. It is a bitmap whose markers
+hide the intervals. There we read the medians only and take $n$ from the length of the run. The medians are $1.74\,\asd$ at
+both frequencies, as in Ref.~\cite{arm18}.
+
+\subsection{Upper limit on white noise}
+
+Let $S_{\lambda}$ denote the noise of Eq.~(\ref{eq:cubes}). The true spectral density of run $k$ at the frequency $f_{i}$ is
+$S_{\lambda}+B_{ki}$, where $B_{ki}\ge0$ is all other noise and is unknown. The collaboration finds that the spectra
+coincide with their plateau between 2 and 5\,mHz. We pool the two estimates in this band, at 2.14 and 3.57\,mHz. Then
+\begin{equation}
+W_{k}=\sum_{i}n_{ki}\Pi_{ki}\;\ge\;S_{\lambda}\,X_{k},\qquad X_{k}\sim\mathrm{Gamma}(n_{k}),\qquad n_{k}=\sum_{i}n_{ki},
+\label{eq:pool}
+\end{equation}
+where $X_{k}$ is a gamma variable with the shape parameter $n_{k}$ and unit scale. If $\gamma_{\alpha}(n_{k})$ is its
+$\alpha$ quantile, $S_{\lambda}<W_{k}/\gamma_{\alpha}(n_{k})$ holds with a confidence of at least $1-\alpha$, whatever the
+other noise is.
+
+\begin{table}[t]
+\centering
+\caption{The 13 noise runs and the limits on white noise. $n$: number of averaged periodograms at 2.14 and 3.57\,mHz, for
+run 10 from its length. $\bar\Pi$: pooled estimate $W_{k}/n_{k}$. $S_{95}$: upper limit at 95\% confidence for the run on its own. $S_{95}^{(13)}$:
+the same at the level at which all 13 limits hold together with 95\% confidence. Spectral densities are in $\psd$. The last
+column is the bound on $\lambda$ from $S_{95}$, without the allowance for the calibration. Dates, durations and
+temperatures are from Ref.~\cite{arm24}.}
+\label{tab:runs}
+\small
+\begin{tabular}{@{}rcrcccccc@{}}
+\toprule
+Run & Start & Days & $T$ (K) & $n$ & $\bar\Pi$ & $S_{95}$ & $S_{95}^{(13)}$ & $\lambda$ ($10^{-12}\unit{s^{-1}}$)\\
+\midrule
+1 & 2016-03-21 & 5.3 & 295.4 & 241, 404 & 40.76 & 43.54 & 45.36 & 0.36\\
+2 & 2016-04-04 & 9.3 & 295.3 & 433, 718 & 31.79 & 33.39 & 34.42 & 0.47\\
+3 & 2016-05-16 & 3.2 & 295.0 & 147, 245 & 20.73 & 22.57 & 23.80 & 0.70\\
+4 & 2016-06-19 & 4.8 & 294.9 & 220, 364 & 18.17 & 19.47 & 20.33 & 0.81\\
+5 & 2016-07-17 & 2.8 & 296.6 & 125, 213 & 18.44 & 20.21 & 21.41 & 0.78\\
+6 & 2016-07-24 & 5.3 & 296.5 & 246, 408 & 16.12 & 17.21 & 17.93 & 0.91\\
+7 & 2016-09-28 & 2.8 & 296.5 & 126, 213 & 11.92 & 13.06 & 13.83 & 1.20\\
+8 & 2016-11-16 & 9.9 & 296.9 & 450, 752 & 10.39 & 10.90 & 11.23 & 1.44\\
+9 & 2016-12-26 & 18.5 & 295.4 & 852, 1427 & 8.19 & 8.48 & 8.67 & 1.85\\
+10 & 2017-02-14 & 13.3 & 284.7 & 614, 1025 & 3.04 & 3.17 & 3.25 & 4.96\\
+11 & 2017-05-18 & 4.3 & 284.2 & 199, 330 & 2.68 & 2.88 & 3.02 & 5.45\\
+12 & 2017-05-29 & 6.8 & 295.8 & 311, 518 & 7.17 & 7.59 & 7.87 & 2.07\\
+13 & 2017-06-08 & 8.6 & 295.9 & 397, 666 & 6.50 & 6.84 & 7.06 & 2.30\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:runs} lists the limits. Since we quote the lowest of 13, each must hold at the level
+$\alpha=1-0.95^{1/13}=0.0039$. The lowest then holds with a confidence of at least 95\%. In simulated missions without any
+other noise the limit lay above the true level in 94.9\% of 20\,000 trials. The gamma distribution is an approximation, because
+the stretches of data overlap and both frequencies share the same data. To test whether this matters, we processed simulated
+runs of 4.3 days as the collaboration did, with Blackman--Harris windows that overlap by half \cite{arm24}. We gave the windows four
+terms and the length $8/f$, which reproduces the values of $n$ in Section~\ref{sec:spectra}. At the level $\alpha=0.0039$ the limit failed in $0.43\pm0.05\%$ of
+20\,000 trials, close to the intended 0.39\%.
+
+The quietest run is number 11, of 18 to 23 May 2017. It gives $S_{\lambda}<3.02\,\psd$. An allowance of 1\% in amplitude for
+the calibration of the control force raises this to
+\begin{equation}
+S_{\lambda}<3.08\,\psd,\qquad \sqrt{S_{\lambda}}<1.755\,\asd\qquad(95\%\ \text{confidence}).
+\label{eq:limit}
+\end{equation}
+This confidence is nominal. It holds under the assumptions of Section~\ref{sec:assumptions}, and it rests on published spectra
+rather than on the time series. Section~\ref{sec:test} tests the method on time series from another part of the mission.
+
+Another run in May 2017, at about 2\,$^{\circ}$C, had a still lower plateau near $1.3\,\asd$. The instrument was unstable
+at that temperature, and the collaboration left the run out of its own fits \cite{arm24}. We do not use it.
+
+\pgfplotstableread{
+mHz ten tenlow tenhigh eleven elevenlow elevenhigh
+0.018 62.0800 9.1942 12.1916 149.0800 42.6538 80.0731
+0.036 21.2700 3.1501 4.1771 20.2990 5.8153 10.9287
+0.06 16.1800 1.8443 2.2757 39.0930 8.3389 12.8719
+0.1 8.3560 0.7475 0.8782 10.7610 1.6794 2.2662
+0.1667 5.4070 0.3765 0.4258 7.8655 0.9542 1.1952
+0.2778 3.5650 0.1930 0.2122 4.0789 0.3868 0.4593
+0.463 2.6700 0.1122 0.1207 3.2387 0.2347 0.2669
+0.7716 2.2920 0.0752 0.0795 2.4607 0.1407 0.1555
+1.286 1.8760 0.0479 0.0500 1.7792 0.0790 0.0854
+2.143 1.7440 0.0346 0.0358 1.6394 0.0565 0.0599
+3.572 1.7440 0.0269 0.0276 1.6380 0.0441 0.0461
+5.954 1.7550 0.0210 0.0214 1.6384 0.0343 0.0355
+9.923 1.8410 0.0171 0.0174 1.8579 0.0299 0.0308
+16.54 2.1440 0.0155 0.0156 2.2479 0.0284 0.0291
+27.56 3.1700 0.0177 0.0179 3.3438 0.0327 0.0332
+}\spectra
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{loglogaxis}[
+  width=0.94\textwidth,height=0.56\textwidth,
+  xmin=0.013,xmax=45,ymin=1,ymax=320,
+  xlabel={Frequency (mHz)},ylabel={Noise in the relative acceleration ($\asd$)},
+  xtick={0.01,0.1,1,10},xticklabels={0.01,0.1,1,10},ytick={1,10,100},yticklabels={1,10,100},
+  tick label style={font=\small},label style={font=\small},tick align=outside,tick pos=left,axis line style={mid},
+  tick style={mid},axis on top]
+\fill[pale] (axis cs:2,1) rectangle (axis cs:5,320);
+\foreach \y/\l in {5.283/{0.1},16.71/{1},52.83/{10}} {
+  \edef\one{\noexpand\draw[mid,densely dashed,line width=.7pt] (axis cs:0.013,\y) -- (axis cs:45,\y);
+  \noexpand\node[anchor=south east,font=\noexpand\footnotesize,text=dark,inner sep=2pt] at (axis cs:43,\y) {$\noexpand\lambda_{\noexpand\rm NS}$ for $\noexpand\rG=\l\noexpand\,\noexpand\upmu$m};}\one}
+\draw[accent,line width=1pt] (axis cs:0.013,1.755) -- (axis cs:45,1.755);
+\node[anchor=north west,font=\footnotesize,text=dark,inner sep=3pt] at (axis cs:0.0135,1.72) {95\% limit on white noise, Eq.~(\ref{eq:limit})};
+\addplot[only marks,mark=square*,mark size=1.7pt,mid,error bars/.cd,y dir=both,y explicit,error bar style={line width=.8pt},error mark options={mark size=1.5pt,rotate=90}]
+  table[x expr={\thisrow{mHz}*0.975},y=ten,y error plus=tenhigh,y error minus=tenlow] {\spectra};
+\addplot[only marks,mark=*,mark size=2pt,accent,error bars/.cd,y dir=both,y explicit,error bar style={line width=.8pt},error mark options={mark size=1.5pt,rotate=90}]
+  table[x expr={\thisrow{mHz}*1.025},y=eleven,y error plus=elevenhigh,y error minus=elevenlow] {\spectra};
+\node[anchor=west,font=\footnotesize,text=dark] at (axis cs:0.0215,180) {run 11, May 2017};
+\node[anchor=west,align=left,font=\footnotesize,text=dark] at (axis cs:0.0145,8.7) {run 10,\\ February 2017};
+\node[anchor=south,font=\footnotesize,text=dark,align=center] at (axis cs:3.16,140) {band\\ used};
+\end{loglogaxis}
+\end{tikzpicture}
+\caption{Noise of the two quietest of the 13 runs of LISA Pathfinder and the flash noise of the model. Points show the
+published spectra of runs 10 (squares) and 11 (circles), with 68.3\% intervals, read from the figures of Ref.~\cite{arm24}.
+For run 10 the intervals are calculated from the length of the run. Both runs share the same frequencies, and their points are
+shifted by 2.5\% to the left and right. The solid line is the limit of Eq.~(\ref{eq:limit}). Dashed lines show the noise that the two cubes would have if $\lambda$ were as
+low as the neutron star allows, Eq.~(\ref{eq:star}), for three values of the smearing length $\rG$.}
+\label{fig:spectra}
+\end{figure}
+
+\subsection{Test with injected signals}\label{sec:test}
+
+Would an analysis of this kind find flash noise that is really there? The corrections could absorb it, or the limit could come out
+too low. We therefore injected a known noise into raw data of the mission and looked for it. The archive of the European Space Agency
+lists the time series of the runs in Table~\ref{tab:runs}, but every download that we tried in December 2026 ended in a server
+error. NASA's archive \cite{heasarc} holds telemetry from other periods, in which NASA's Disturbance Reduction System (DRS)
+controlled the spacecraft around the same two test masses \cite{st7}. It gives one reading per second.
+
+The quietest stretch lasts 2.8 days, from 21 to 24 April 2017. We form the relative acceleration from the distance measured by the
+interferometer and the recorded control force, subtract the pickup of other motions with a least-squares fit, and cut out one
+transient (Appendix~\ref{app:test}). This lowers the noise between 2 and 5\,mHz from about 28 to 2.1\,$\asd$. From 0.9 to 7\,mHz
+the result agrees within 6\% with the spectrum published for these days (Fig.~\ref{fig:test}(a)), which was obtained with the
+analysis pipelines of the LISA Pathfinder collaboration \cite{st7}. The upper limit follows from the same two frequencies as for
+the 13 runs.
+
+Flash noise would appear in the distance and in the control force, because the controller reacts to the distance. We calculated
+what a white relative acceleration changes in both, added these changes to the recorded series, and repeated the whole analysis on
+the sums. By recovered power we mean the excess over the untouched data.
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item \emph{Blind test.} A program drew strengths at random for 40 copies of the data and kept them secret until all copies were
+analyzed. Six copies had no signal. The upper limit lay above the injected strength in all 40 (Fig.~\ref{fig:test}(b)), and the
+other 34 together gave back $0.994\pm0.014$ of the injected power.
+\item \emph{Many trials.} In 5760 trials with amplitudes from 1 to 40\,$\asd$ the recovered power was $1.001\pm0.001$ of the injected
+one. An injected noise that far exceeds all other noise should lie above a 95\% limit in 5\% of the trials. At 40\,$\asd$ it did so in
+$4.4\pm0.7\%$.
+\item \emph{Transients.} We added three artificial transients to each copy. The recovered power stayed within 1\% of the injected one,
+whether they were cut out or fitted and subtracted.
+\item \emph{The lowest of several limits.} We injected the same strong noise into nine stretches of the DRS data and quoted the lowest
+limit, as we do for the 13 runs. With the allowance for nine it held in $97.3\pm0.7\%$ of 480 experiments, and without the allowance in
+only $73\pm2\%$.
+\item \emph{A wrong analysis.} If the least-squares fit may also use the distance and the control force themselves, it absorbs flash
+noise. The test notices this: at 8\,$\asd$ only 65\% of the injected power came back, and the limit was too low in all 480 trials.
+\end{itemize}
+
+\pgfplotstableread{
+mHz before cleaned published
+.553 10.86 13.27 3.52
+.924 6.90 2.79 2.64
+1.54 22.74 2.39 2.45
+2.56 28.55 2.02 2.04
+4.29 27.32 2.08 2.19
+7.13 35.64 2.28 2.24
+11.9 52.75 2.55 2.19
+19.9 79.42 4.35 2.66
+33.0 81.22 9.97 4.30
+55.3 83.07 27.57 10.25
+}\testbands
+\pgfplotstableread{
+injected recovered limit
+0.000 0.000 2.164
+0.502 0.440 2.212
+0.502 0.587 2.249
+0.551 0.622 2.260
+0.887 0.779 2.312
+0.930 0.979 2.394
+1.176 1.126 2.464
+1.237 1.185 2.494
+1.411 1.436 2.635
+1.445 1.487 2.666
+1.447 1.738 2.827
+1.724 1.734 2.825
+1.797 1.752 2.837
+1.922 1.916 2.951
+2.162 2.193 3.155
+2.232 2.261 3.208
+2.517 2.573 3.456
+2.532 2.302 3.239
+2.697 2.678 3.542
+2.780 2.672 3.537
+2.988 2.926 3.751
+3.078 3.140 3.936
+3.447 3.407 4.173
+3.855 3.776 4.508
+3.929 3.799 4.529
+4.422 4.485 5.171
+4.585 4.473 5.160
+5.085 4.870 5.540
+5.378 5.473 6.127
+5.753 5.713 6.363
+6.388 6.411 7.054
+8.048 7.735 8.385
+8.678 8.794 9.461
+9.021 9.565 10.248
+9.102 8.961 9.632
+}\testcopies
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{groupplot}[
+  group style={group size=2 by 1,horizontal sep=15.5mm},width=0.488\textwidth,height=0.50\textwidth,
+  tick label style={font=\small},label style={font=\small},tick align=outside,tick pos=left,axis line style={mid},tick style={mid},
+  axis on top]
+\nextgroupplot[xmode=log,ymode=log,xmin=0.42,xmax=75,ymin=1,ymax=250,xlabel={Frequency (mHz)},
+  ylabel={Noise in the relative acceleration ($\asd$)},xtick={1,10},xticklabels={1,10},ytick={1,10,100},yticklabels={1,10,100}]
+\fill[pale] (axis cs:2,1) rectangle (axis cs:5,250);
+\addplot[mid,line width=.8pt,mark=square*,mark size=1.7pt] table[x=mHz,y=before] {\testbands};
+\addplot[accent,line width=.8pt,mark=*,mark size=2pt] table[x=mHz,y=cleaned] {\testbands};
+\addplot[only marks,dark,mark=o,mark size=3.4pt,line width=.9pt] table[x=mHz,y=published] {\testbands};
+\node[anchor=south,font=\footnotesize,text=dark] at (axis cs:3.3,42) {before cleaning};
+\node[anchor=south,font=\footnotesize,text=dark] at (axis cs:3.3,3.0) {cleaned};
+\node[anchor=north,font=\footnotesize,text=dark] at (axis cs:3.3,1.62) {published (rings)};
+\node[anchor=north west,font=\small] at (axis cs:0.46,215) {(a)};
+\nextgroupplot[xmin=-0.35,xmax=10,ymin=-0.35,ymax=11,xlabel={Injected amplitude ($\asd$)},ylabel={Recovered amplitude ($\asd$)},
+  xtick={0,2,...,10},ytick={0,2,...,10}]
+\addplot[mid,densely dashed,line width=.7pt] coordinates {(0,0) (10,10)};
+\addplot[only marks,dark,mark=-,mark size=3pt,line width=1pt] table[x=injected,y=limit] {\testcopies};
+\addplot[only marks,accent,mark=*,mark size=1.7pt] table[x=injected,y=recovered] {\testcopies};
+\node[anchor=south east,font=\footnotesize,text=dark,align=right] at (axis cs:5.0,6.3) {95\% upper limits\\ (dashes)};
+\node[anchor=north west,font=\footnotesize,text=dark,align=left] at (axis cs:5.75,4.9) {recovered\\ (dots)};
+\node[anchor=north west,font=\small] at (axis cs:-0.2,10.8) {(b)};
+\end{groupplot}
+\end{tikzpicture}
+\caption{Test with injected signals. (a) Noise from 21 to 24 April 2017 before the cleaning (squares), after it (dots), and as
+published in Ref.~\cite{st7} (rings, read from its figure). Points are averages over bands that are a factor of 5/3 wide. The shaded
+band is that of Fig.~\ref{fig:spectra}. Above 10\,mHz our noise is higher, as expected if the telemetry was thinned out to one
+reading per second without a filter, which folds faster noise into this range. The fit of the pickup does not extend below 1\,mHz.
+(b) Forty blind copies of these data: recovered amplitude (dots) and upper limit at 95\% confidence (dashes) against the injected
+amplitude. On the dashed line the two amplitudes are equal. The six copies without a signal coincide at zero.}
+\label{fig:test}
+\end{figure}
+
+The test supports the method but does not cover run 11 itself. The collaboration processed that run with its own programs, which we
+could not test in this way. Section~\ref{sec:result} therefore also gives the bound that follows from the DRS data alone.
+
+\section{Result}\label{sec:result}
+
+Equations~(\ref{eq:cubes}) and (\ref{eq:limit}) give
+\begin{equation}
+\lambda>5.1\times10^{-12}\unit{s^{-1}}\qquad(\text{nominally }95\%\text{ confidence},\ \rC,\rG\lesssim0.3\unit{mm}),
+\label{eq:bound}
+\end{equation}
+or $\lambda/\mzero>3.05\times10^{15}\unit{kg^{-1}\,s^{-1}}$. Every nucleon must flash on average once in 6200 years
+or more often. The bound does not depend on the profiles, and it reaches six times further in $\rC$ and $\rG$ than tests of
+Newton's law allow for Gaussian profiles. Even smearing both the flashes and the pull over 1\,mm would lower the noise by only
+1.1\% (Appendix~\ref{app:cube}).
+
+\emph{A bound from raw data.} The DRS data of April 2017 give a second bound, which uses neither the published spectra nor the
+programs of the collaboration. As the lowest of nine limits, and with the same allowance for the calibration, the limit on the noise
+is $\sqrt{S_{\lambda}}<2.24\,\asd$. This gives
+\begin{equation}
+\lambda>3.1\times10^{-12}\unit{s^{-1}}\qquad(\text{raw data alone, }95\%\text{ confidence}),
+\label{eq:raw}
+\end{equation}
+which is 1.6 times weaker than Eq.~(\ref{eq:bound}), because these days were noisier than run 11. In return, the injected signals
+have tested every step of this analysis, from the telemetry to the limit. The bound hardly depends on the exact choice of the days
+or on the scale of the control force (Appendix~\ref{app:test}). It is stronger than the bound from the neutron star for
+$\rG>18$\,nm.
+
+\emph{Rare flashes.} Equation~(\ref{eq:force}) is an average over many records, and a single record shows this noise only if it
+contains flashes. Run 11 contains at least one, with a probability of 95\%, if $\lambda>3.5\times10^{-33}\unit{s^{-1}}$. At this
+rate a single flash would change the velocity of a cube by about 2\,cm/s. More frequent flashes push less, but up to the bound
+their noise exceeds the measured one. Still rarer flashes are excluded by laboratory measurements of $G$. A mass of 10\,kg would
+flash less than twice a day, and its pull would come in jerks instead of a steady force. The neutron star also excludes all
+rates below $1.1\times10^{-15}\unit{s^{-1}}$ for $\rG\le50\,\upmu$m.
+
+\emph{Comparison with the neutron star.} Figure~\ref{fig:bounds}(a) compares Eq.~(\ref{eq:bound}) with
+Eq.~(\ref{eq:star}). The two bounds are equal at $\rG=11$\,nm. The new one is stronger by a factor of 9 at 100\,nm, 90 at
+1\,$\upmu$m and $4.5\times10^{3}$ at 50\,$\upmu$m. If $\lambda$ were as low as the star allows, the cubes would have shaken visibly
+(dashed lines in Fig.~\ref{fig:spectra}). The bound from the star would improve a hundredfold if no more than 1\% of its
+light came from this heat \cite{pic26}. Equation~(\ref{eq:bound}) would still be stronger for $\rG>1.1\,\upmu$m.
+
+\emph{Choices in the analysis} matter little. Without the allowance for 13 runs the bound becomes
+$5.3\times10^{-12}\unit{s^{-1}}$. The estimate at 3.57\,mHz in run 11, taken alone as the lowest of 26, gives
+$4.9\times10^{-12}\unit{s^{-1}}$. So does the run of February 2017 alone, and the value published for it, $1.74\pm0.05\,\asd$
+\cite{arm18}, gives $4.7\times10^{-12}\unit{s^{-1}}$. If all amplitudes were too small by 3\% or 10\% instead of 1\%, the bound would be 4.9
+or $4.3\times10^{-12}\unit{s^{-1}}$. Two tungsten masses, about 4\,kg
+in all, balance the static field at the cubes with a differential pull of 50.3\,nm\,s$^{-2}$ \cite{arm16g}. They flash as
+well, and with this pull they add at least 13.5\% to the noise. That would raise the bound to
+$5.8\times10^{-12}\unit{s^{-1}}$. We leave it out, since it rests on the design values of these masses.
+
+\emph{Another instrument.} The mirrors of LIGO are other bodies, observed at another frequency and with other systematic
+errors. A detector compares the lengths of two arms of 3994.5\,m, each with a mirror at both ends. The mirrors are silica cylinders
+of 40\,kg, 34\,cm wide and 20\,cm thick \cite{aligo}. The field of such a cylinder along its axis is
+$4.4\times10^{-8}\unit{m\,s^{-2}}$ (root mean square over its mass). The published curve for the Livingston detector at the start of
+its third run \cite{buik,ligo} has its lowest acceleration noise at 36.5\,Hz, where the strain noise is
+$1.10\times10^{-23}/\sqrt{\mathrm{Hz}}$. For the difference of the two lengths this is
+$2.3\times10^{-15}\unit{m\,s^{-2}/\sqrt{Hz}}$. If the flashes in all four mirrors, each with the noise of Eq.~(\ref{eq:single}),
+caused all of it, their rate would be $\lambda=1.2\times10^{-13}\unit{s^{-1}}$, and lower rates would cause more noise. The curve has no confidence intervals, so this bound is indicative only. It is 42 times weaker than
+Eq.~(\ref{eq:bound}), but still stronger than the bound from the star for $\rG>0.5\,\upmu$m.
+
+\pgfplotstableread{
+r pathfinder
+1e-10 5.1042e-12
+1.0000e-04 5.1036e-12
+1.3335e-04 5.1032e-12
+1.7783e-04 5.1023e-12
+2.3714e-04 5.1009e-12
+3.1623e-04 5.0983e-12
+4.2170e-04 5.0937e-12
+5.6234e-04 5.0857e-12
+7.4989e-04 5.0718e-12
+1.0000e-03 5.0476e-12
+1.3335e-03 5.0061e-12
+1.7783e-03 4.9356e-12
+2.3714e-03 4.8178e-12
+3.1623e-03 4.6256e-12
+4.2170e-03 4.3221e-12
+5.6234e-03 3.8651e-12
+7.4989e-03 3.2236e-12
+1.0000e-02 2.4162e-12
+}\pathfinder
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{groupplot}[
+  group style={group size=2 by 1,horizontal sep=5mm,yticklabels at=edge left},
+  width=0.505\textwidth,height=0.58\textwidth,xmode=log,ymode=log,ymin=1e-17,ymax=1e-6,
+  tick label style={font=\small},label style={font=\small},title style={font=\small,at={(0.03,0.985)},anchor=north west},
+  tick align=outside,tick pos=left,axis line style={mid},tick style={mid},axis on top,
+  ytick={1e-16,1e-14,1e-12,1e-10,1e-8,1e-6}]
+\nextgroupplot[xmin=1e-10,xmax=1e-3,xlabel={Smearing length of the pull, $\rG$ (m)},ylabel={Collapse rate $\lambda$ (s$^{-1}$)},
+  xtick={1e-10,1e-8,1e-6,1e-4}]
+\fill[pale] (axis cs:5e-5,1e-17) rectangle (axis cs:1e-3,1e-6);
+\addplot[draw=none,fill=tint,forget plot] coordinates {(1e-10,1e-17) (1e-10,5.104e-12) (5e-5,5.104e-12) (5e-5,1e-17)} -- cycle;
+\addplot[draw=none,fill=pale,forget plot] coordinates {(1e-10,5.104e-12) (1e-10,5.64e-10) (1.105e-8,5.104e-12)} -- cycle;
+\addplot[mid,line width=1.1pt,domain=1e-10:1e-3,samples=2] {5.64e-20/x};
+\addplot[accent,line width=1.6pt] table[x=r,y=pathfinder,restrict expr to domain={\thisrow{r}}{0:1.01e-3}] {\pathfinder};
+\addplot[accent,densely dashed,line width=.8pt] coordinates {(1e-10,1.22e-13) (1e-3,1.22e-13)};
+\node[anchor=south,font=\footnotesize,text=dark] at (axis cs:1.6e-6,5.6e-12) {LISA Pathfinder};
+\node[anchor=north west,font=\footnotesize,text=dark] at (axis cs:1.2e-10,1.1e-13) {LIGO};
+\node[anchor=south,font=\footnotesize,text=dark,rotate=-37.6,inner sep=2pt] at (axis cs:1.1e-9,5.13e-11) {neutron star};
+\node[font=\footnotesize,text=dark,rotate=90] at (axis cs:2.24e-4,3e-9) {tests of Newton's law};
+\node[font=\footnotesize,text=dark] at (axis cs:1.5e-7,5e-9) {allowed};
+\node[anchor=north west,font=\small] at (axis cs:1.1e-10,8e-7) {(a)};
+\nextgroupplot[xmin=1e-9,xmax=1e-3,xlabel={Collapse length, $\rC$ (m)},xtick={1e-9,1e-7,1e-5,1e-3}]
+\fill[pale] (axis cs:5e-5,1e-17) rectangle (axis cs:1e-3,1e-6);
+\addplot[draw=none,fill=pale,forget plot] coordinates {(1e-9,1e-17) (1e-9,1e-6) (6.160e-8,1e-6) (1e-9,1.127e-15)} -- cycle;
+\addplot[draw=none,fill=tint,forget plot] coordinates {(1e-9,1e-17) (1e-9,5.104e-12) (5e-5,5.104e-12) (5e-5,1e-17)} -- cycle;
+\addplot[dark,line width=1.1pt,domain=1e-9:6.16e-8,samples=2] {1.127e-15*(x/1e-9)^5};
+\addplot[mid,densely dashed,line width=.8pt,domain=1e-9:2.047e-8,samples=2] {2.803e-13*(x/1e-9)^5};
+\addplot[accent,line width=1.6pt] coordinates {(1e-9,5.104e-12) (1e-3,5.104e-12)};
+\addplot[dark,densely dotted,line width=.9pt] coordinates {(1.49e-08,8.333e-10) (1e-06,8.333e-10) (2e-06,8.716e-10) (3e-06,1.11e-09) (4e-06,1.537e-09) (5e-06,2.118e-09) (7e-06,3.701e-09) (1e-05,7.092e-09) (1.4e-05,1.349e-08) (2e-05,2.709e-08) (3e-05,6.042e-08) (4e-05,1.071e-07) (5e-05,1.671e-07)};
+\addplot[only marks,mark=*,mark size=2.2pt,accent,mark options={draw=white,line width=.7pt}] coordinates {(5.38e-9,5.104e-12)};
+\addplot[only marks,mark=x,mark size=3pt,dark,line width=1pt] coordinates {(1e-7,1e-16)};
+\node[anchor=north west,font=\footnotesize,text=dark,inner sep=4pt] at (axis cs:5.6e-9,4.6e-12) {$\rC=5.4$\,nm};
+\node[anchor=west,font=\footnotesize,text=dark,inner sep=5pt] at (axis cs:1e-7,1e-16) {GRW};
+\node[anchor=south,font=\footnotesize,text=dark] at (axis cs:1.1e-6,5.6e-12) {this work, any $\rG$};
+\node[anchor=north,font=\footnotesize,text=dark,rotate=73.1,inner sep=2.5pt] at (axis cs:3.0e-8,2.76e-8) {XENONnT};
+\node[anchor=south,font=\footnotesize,text=dark,rotate=73.1,inner sep=2.5pt] at (axis cs:1.0e-8,2.80e-8) {germanium};
+\node[anchor=north,font=\footnotesize,text=dark] at (axis cs:9e-7,7.2e-10) {theoretical requirement};
+\node[font=\footnotesize,text=dark] at (axis cs:1.6e-6,3e-8) {allowed};
+\node[font=\footnotesize,text=dark,rotate=90] at (axis cs:2.24e-4,3e-9) {tests of Newton's law};
+\node[anchor=north west,font=\small] at (axis cs:1.12e-9,8e-7) {(b)};
+\end{groupplot}
+\end{tikzpicture}
+\caption{Bounds on the collapse rate. (a) Lower bounds against the smearing length $\rG$ of the pull: this work (thick
+line), the neutron star, Eq.~(\ref{eq:star}), and LIGO (dashed). (b) Bounds on $\lambda$ against the collapse length $\rC$.
+The thick line is Eq.~(\ref{eq:bound}), which holds for any $\rG$. The upper bounds from X rays, from XENONnT \cite{xenon}
+(solid) and a germanium detector \cite{major} (dashed), are carried over to the GPSL model with Eq.~(\ref{eq:xray}). The cross
+marks the customary values of collapse models, $\lambda=10^{-16}\unit{s^{-1}}$ and $\rC=100$\,nm \cite{grw}. The dotted
+line is a requirement, not an observation. Above it a disk with a radius of 10\,$\upmu$m localizes within 10\,ms \cite{pic25b}. If
+either length exceeds about 50\,$\upmu$m, the model conflicts with tests of Newton's law. The bounds from X rays, the requirement
+and the limits from Newton's law are for Gaussian profiles. Shading marks what is excluded, blue by this work and gray by others.}
+\label{fig:bounds}
+\end{figure}
+
+\section{Assumptions}\label{sec:assumptions}
+
+The bound rests on the following properties of the model and of the data. Models that lack one of them need a calculation of
+their own.
+
+\emph{A flash pulls on the matter it belongs to.} This cannot be dropped without changing gravity itself, since the pull
+between the parts of a planet is made of such forces. Whether a single particle also pulls on itself does not matter, since
+the field of one nucleus is negligible here. Even if the flashes of the cubes did not act on the cubes, those of the tungsten
+masses beside them would give $\lambda>6.9\times10^{-13}\unit{s^{-1}}$.
+
+\emph{Flashes are independent.} For a given state of matter they form a Poisson process. A rule that spaced them more evenly
+would lower the noise, and by how much depends on the rule. As an example, divide the cubes into equal cells, each of which
+flashes at regular intervals but at random places within the cell. The noise falls tenfold if the cells are 12\,mm wide.
+
+\emph{A flash takes no recoil.} It gives momentum to all matter and takes none, so momentum is conserved on average only
+\cite{pic25a}. If the matter that flashed took the recoil, the impulses within a body would cancel flash by flash. But each
+flash would then jolt its body by the sum of the impulses given to all matter outside it, and the noise would be larger, not smaller.
+On the ground, for example, the recoil of its own flashes would provide half of the weight of a body, with an acceleration noise of
+$S_{a}=\mzero g^{2}/(2\lambda M)$ in the field $g$ of the Earth. The sphere of a superconducting gravimeter with $M=17$\,g
+\cite{horowitz} would shake by 960\,nm\,s$^{-2}/\sqrt{\mathrm{Hz}}$ at the rate of Eq.~(\ref{eq:bound}). The measured noise between
+1 and 8\,mHz is less than 1 in this unit \cite{hu}.
+
+\emph{The pull is instantaneous.} Delays at the speed of light are irrelevant at millihertz frequencies. To lower the noise
+at 2\,mHz tenfold, the pull of each flash would have to be spread over about 4 minutes. This is excluded. In
+Ref.~\cite{lee}, spheres on a turntable exerted a torque that alternated at about 10\,mHz. On a scale fixed without gravity it was
+$2.137\pm0.009$\,fN\,m, while Newton's law gives $2.112\pm0.005$\,fN\,m. A pull that decays exponentially over more than about
+3\,s would have lowered this torque by 2\% or more, whereas 3\,s would lower the flash noise by less than 1\%.
+
+\emph{Flash noise is Gaussian.} This holds at rates near the bound, where a record contains very many flashes. Much lower rates
+are excluded without this assumption (Section~\ref{sec:result}). The other noise need be neither Gaussian nor stationary, as long as it is independent of the flashes.
+The pooled sum of Eq.~(\ref{eq:pool}) is a positive quadratic form in the data, and adding anything independent to Gaussian
+data can only make a small value of such a form less likely \cite{anderson}. The limit therefore keeps its confidence. This argument
+covers the spectral estimate, whose form is fixed in advance. It does not cover the fits and cuts before it, because these depend on
+the data. The injected signals of Section~\ref{sec:test} test them.
+
+\emph{The processing of the data keeps the flash noise.} The corrections applied to $\Delta g$ subtract separately measured
+series, each with a few constant coefficients. A noise that is independent of these series loses only a negligible part in this
+way. The fit of a transient also absorbs some noise. For one transient a day with four free parameters and decay
+times between 10\,s and 50\,min we find a loss of at most 0.4\% of the power, and the bound would fall by the same fraction. For run 10 the
+collaboration found the same spectrum, within errors, in the stretches without transients as after the subtraction
+\cite{arm22}. In the test of Section~\ref{sec:test} injected white noise kept its power within 1\% through corrections of both
+kinds. The processing of run 11 itself has not been tested in this way. The bound from raw data, Eq.~(\ref{eq:raw}), does not depend
+on it.
+
+\emph{The spectra were read from figures.} The error of the reading is negligible for the vector graphics. For run 10 it is one
+pixel, 0.6\% in amplitude. A new analysis of the time series would avoid this step and could use the whole plateau.
+
+\section{Consequences}\label{sec:consequences}
+
+The following results combine Eq.~(\ref{eq:bound}) with other data. The bound itself does not depend on them. With the bound from
+raw data, Eq.~(\ref{eq:raw}), in its place they change little: the least collapse length falls by 9\%, the rates in
+Section~\ref{sec:super} fall by a factor of 1.6, and the exclusion in Section~\ref{sec:grw} stands.
+
+\subsection{The collapse length}
+
+At small $\rC$ the rate is bounded from above by the X rays that shaken charges would emit. The strictest limit, from
+XENONnT, is $\lambda/\rC^{2}<3.7\times10^{-3}\unit{s^{-1}\,m^{-2}}$ at 95\% confidence for the continuous spontaneous
+localization (CSL) model \cite{xenon}. It takes into account that the radiation of the electrons and of the nucleus of an atom
+interferes. In matter whose density $\rho$ is uniform on the scale $\rC$, the GPSL model shakes all these charges in the same
+way as the CSL model does, only less strongly (Appendix~\ref{app:xray}). For a Gaussian profile $w_{\rC}$ the limit then carries
+over as
+\begin{equation}
+\lambda<\frac{4\rho}{\mzero}\,(4\pi\rC^{2})^{3/2}\,\rC^{2}\left(\frac{\lambda}{\rC^{2}}\right)_{\rm CSL},
+\label{eq:xray}
+\end{equation}
+in agreement with Ref.~\cite{pic25b}. With 2.86\,g\,cm$^{-3}$ for liquid xenon this is
+$\lambda<1.1\times10^{-15}\unit{s^{-1}}(\rC/\mathrm{nm})^{5}$. Together with Eq.~(\ref{eq:bound}) it requires $\rC\gtrsim5.4$\,nm.
+
+For other profiles the radiation is stronger or weaker. This changes the result little, since the limit grows with the fifth power
+of $\rC$. The weakest radiation that any profile with the standard deviation $\rC$ allows is 1.47 times weaker than for the Gaussian
+(Appendix~\ref{app:xray}). Therefore
+\begin{equation}
+\rC\gtrsim5.0\unit{nm}\qquad\text{for every profile and every }\rG .
+\label{eq:rc}
+\end{equation}
+The two limits hold separately at 95\% confidence, and therefore together at 90\% or more. The numbers that follow in this section are
+for Gaussian profiles again. For $\rG<11$\,nm the neutron star is
+stricter still: with $\rG=\rC$ it requires $\rC>6.1$\,nm. The requirement that visible objects localize fast \cite{pic25b}, put
+in place of Eq.~(\ref{eq:bound}), would raise the lower end to 15\,nm. Nor does a window open at smaller $\rC$. Below about
+0.1\,nm, a quarter of the distance between atoms, nuclei flash one by one. Their radiation alone then requires
+$\lambda<2N\rC^{2}(\lambda/\rC^{2})_{\rm CSL}$ for nuclei with $N$ nucleons, which falls further as $\rC$ shrinks.
+
+The limits from X rays also assume that a flash acts within a period of this radiation, which is of order $10^{-19}$\,s.
+Equation~(\ref{eq:bound}) needs this only on the scale of seconds.
+
+So far the lower end that follows from observations depended on $\rG$ \cite{pic26}. With the older limit from germanium,
+$\lambda/\rC^{2}<0.49\unit{s^{-1}\,m^{-2}}$ \cite{major}, the same argument gives $\rC>1.8$\,nm. That analysis neglected the
+interference and should be reconsidered \cite{pisc}, but $\rC$ depends only on the fifth root of the limit.
+Figure~\ref{fig:bounds}(b) shows what remains. At $\rC=10$\,nm, for example, the rate is confined to between
+$5.1\times10^{-12}$ and $1.1\times10^{-10}\unit{s^{-1}}$.
+
+\subsection{The GRW model with gravitating flashes}\label{sec:grw}
+
+In Tilloy's model \cite{tilloy18} every particle, electron or nucleon, flashes at the same rate $\lambda$, and a flash at $\bx$
+multiplies its state by the Gaussian $\exp[-(\hat{\boldsymbol q}-\bx)^{2}/2\rC^{2}]$. The flash of particle $j$ acts as in
+Eq.~(\ref{eq:impulse}) with $m_{j}$ in place of $\mzero$. Nearly all the mass of ordinary matter is in nucleons.
+Equation~(\ref{eq:force}) therefore holds with the nucleon mass for $\mzero$, and $\lambda$ is the rate per nucleon.
+
+In the main version of the model the pull is not smeared, so flashes next to a nucleon kick it very hard. These flashes are
+independent of all others and can only add to the noise. Equation~(\ref{eq:bound}) therefore holds here as well, but the neutron
+star is far stricter. Even for a pull smeared over 1\,fm Eq.~(\ref{eq:star}) requires $\lambda>5.6\times10^{-5}\unit{s^{-1}}$,
+and a pull that is not smeared heats the star more. If the pull is smeared, as Tilloy suggests for extensions of the model, the
+bound from the star weakens, and above $\rG=11$\,nm Eq.~(\ref{eq:bound}) is the stricter one.
+
+The rate is also bounded from above. Each flash changes the momentum of its own particle, with a variance of
+$\hbar^{2}/(2\rC^{2})$ along each axis, and electrons that are shaken in this way emit X rays \cite{fu}. Since every electron has
+flashes of its own, the electrons of an atom radiate independently, as the analysis of the germanium detector assumes. For equal
+rates of all particles it requires $\lambda/\rC^{2}<5.2\times10^{-6}\unit{s^{-1}\,m^{-2}}$ at 95\% confidence \cite{major}. The
+customary values $\lambda=10^{-16}\unit{s^{-1}}$ and $\rC=100$\,nm \cite{grw} exceed this limit 1900 times and were thus excluded
+before.
+
+The flashes also knock electrons out of atoms, which is the stronger effect \cite{pearle99}. Each flash acts on one electron, for an
+instant and over a length much larger than an atom. The electron then changes its state through the dipole matrix element of the
+photoelectric effect. If the electrons of an atom are treated as independent of each other, an atom with the photoelectric cross
+section $\sigma(E)$ takes up the energy $E$ at the rate
+\begin{equation}
+\frac{\dd\Gamma}{\dd E}=\frac{3}{8\pi^{2}\alpha}\,\frac{\lambda_{\rm e}}{\rC^{2}}\,\frac{\sigma(E)}{E},
+\label{eq:ion}
+\end{equation}
+where $\lambda_{\rm e}$ is the flash rate of one electron and $\alpha$ the fine-structure constant. A flash counts as instantaneous
+here if it is shorter than $\hbar/E$, which is $3\times10^{-20}$\,s at 20\,keV. The energy taken up in this
+way, summed over all $E$, is $3\hbar^{2}\lambda_{\rm e}/(4m_{\rm e}\rC^{2})$ per unit time for each electron. This is what a free
+electron gains, as it must be. For the innermost electrons of germanium the rate is 1.2 to 1.3 times the result of a calculation with atomic
+wave functions \cite{pearle99}. In liquid
+xenon XENONnT found 15.8 events per tonne, year and keV, on average between 1 and 30\,keV \cite{xener}. Even if flashes caused all of
+them, the tabulated absorption at 20\,keV \cite{nist} would allow at most
+$\lambda_{\rm e}/\rC^{2}=8\times10^{-10}\unit{s^{-1}\,m^{-2}}$.
+
+To allow higher rates $\rC$ must grow. With a rate above Eq.~(\ref{eq:bound}), so few events require $\rC>8$\,cm if all particles
+flash at the same rate, and $\rC>1.9$\,mm if the flash rates are proportional to the masses, as Ref.~\cite{pearle} suggested. But
+the flashes of a particle are spread over $\rC/\sqrt2$ along each axis, and its pull with them. By the estimate of the introduction,
+$\rC=1.9$\,mm would suppress the signal of the finest pattern in Ref.~\cite{lee} by more than eight orders of magnitude, whereas
+this signal agrees with Newton's law at the percent level. The model is therefore excluded for all values of $\lambda$ and $\rC$, in
+its published form with equal rates and also with rates proportional to the masses. Its author noted that this was possible in
+principle \cite{tilloy18}. The fits of Refs.~\cite{caponi,vourch} to the same data are stricter than the estimate and allow at most
+$\rC=60$ to 90\,$\upmu$m. Even at 90\,$\upmu$m the events would be at least $8\times10^{5}$ times too many for equal rates, and more
+than 400 times too many for rates proportional to the masses. In most cases the neutron star would do in place of Eq.~(\ref{eq:bound}). The new
+bound is needed only if the rates are proportional to the masses and the pull is smeared over more than about 5\,$\upmu$m.
+
+The argument holds for particles that flash one by one. Versions for identical particles, whose collapses act on a smeared density
+\cite{tumulka}, need a separate analysis. If this is the total mass density, as in the GPSL model, each atom is shaken as a whole
+and stays intact, the limit from X rays weakens in the same way as Eq.~(\ref{eq:xray}), and the model survives.
+
+\subsection{Superpositions}\label{sec:super}
+
+Consider an object of mass $m$ in a superposition of two places. Let their distance be larger than the object and several
+times $\rC$. Nearly every flash of the object then destroys the coherence between the two places, which decays at the rate
+\begin{equation}
+\Gamma=\frac{\lambda m}{\mzero}>30\unit{s^{-1}}\left(\frac{m}{10^{-14}\unit{kg}}\right).
+\label{eq:decoherence}
+\end{equation}
+Proposals to entangle two masses through gravity use about $10^{-14}$\,kg for some seconds \cite{bose}. In this model such
+masses would lose their coherence within 33\,ms. Interference in such an experiment, let alone entanglement, would exclude the
+model for every $\rC$ below the separation of the paths. Even if the paths are only one $\rC$ apart, each flash of a small object
+removes 12\% of the coherence for a Gaussian profile, and the contrast falls by a factor of $e^{9}$ in 2.5\,s. What counts is the product of mass and time: one flash is
+expected at $mt=3.3\times10^{-16}$\,kg\,s. The heaviest objects that have shown interference, metal clusters of $1.7\times10^{5}$\,u
+\cite{pedal}, flash at the bound with a probability of about $10^{-8}$ during their flight of 12\,ms. A particle of
+$10^{10}$\,u, kept in superposition for 100\,s as considered for experiments in space \cite{maqro}, would flash at least five
+times on average.
+
+\subsection{Quieter test masses}
+
+Flash noise differs from the noise of the gas. It is the same in every run, does not depend on pressure or temperature, and
+scales as $\rho/L$ for bodies of the same shape. When the gas limits the sensitivity, the rate that can be reached grows as
+$(\rho L)^{3}/p$ with the pressure $p$. Large, dense bodies in a good vacuum are best. LISA is planned to fly test masses of the same
+kind, each of which would have this noise. A joint fit of a constant level and of the gas to the public data of
+all runs of LISA Pathfinder would be more sensitive than our limit, but would depend on the model of the gas.
+
+\section{Conclusions}
+
+If gravity is the sum of independent pulls from random flashes of matter, rare flashes must pull hard, and every body is
+shaken by its own. For a body much larger than the smearing lengths of the model this noise contains no free parameter but
+the collapse rate. For the GPSL model with independent and instantaneous flashes, the quietest of 13 published runs of LISA
+Pathfinder requires $\lambda>5.1\times10^{-12}\unit{s^{-1}}$ at a nominal confidence of 95\%. To our knowledge this is the
+strictest observational lower bound for a gravitational smearing length above 11\,nm. Raw telemetry from another part of the mission
+gives $\lambda>3.1\times10^{-12}\unit{s^{-1}}$ on its own, with an analysis that recovered injected white noise. Laboratory bodies had been expected to do much worse
+than a neutron star, because they are less dense \cite{pic26}.
+
+Combined with the X-ray limit of XENONnT, the bound leaves only collapse lengths above about 5\,nm in the GPSL model. Since it
+also sets a least rate at which superpositions must decay, interference with $mt$ well above $3\times10^{-16}$\,kg\,s would
+exclude what is left of the model wherever the paths are several times $\rC$ apart and further apart than the size of the object.
+The GRW model with gravitating flashes has no room left as long as particles flash one by one. The neutron star, the events in a
+xenon detector and tests of Newton's law exclude most of it, and the new bound closes the rest.
+
+The next step is the same analysis of the time series of run 11, again with injected signals. It would show how far the nominal
+confidence of the main bound can be trusted. A search for a constant white noise in all runs could then use the whole plateau.
+
+\paragraph{Data and code.} The files named in this paragraph are available at
+\href{https://github.com/code2box/resolution}{github.com/code2box/resolution}. The spectra are those of Ref.~\cite{arm24}, and the values read from its figures accompany the manuscript
+(\texttt{spectra.csv}). So do the program behind the numbers and curves of this paper (\texttt{flash-noise.py}) and its output
+(\texttt{flash-noise.txt}). The test with injected signals and the bound from raw data use the public telemetry of
+Ref.~\cite{heasarc}. Their programs are \texttt{hidden-signal.c}, \texttt{hidden-\allowbreak signal.py} and
+\texttt{raw-bound.py}, with the output in \texttt{hidden-\allowbreak signal.txt} and \texttt{raw-\allowbreak bound.txt}.
+
+\paragraph{Acknowledgments.} This research has made use of data and/or software provided by the High Energy Astrophysics Science
+Archive Research Center (HEASARC), which is a service of the Astrophysics Science Division at NASA/GSFC.
+
+\paragraph{AI disclosure.} Generative AI tools were used to perform the mathematical derivations, write the code, extract values
+from published figures, analyze the telemetry, search the literature, and draft the manuscript. The code and its output accompany
+the manuscript to enable readers to reproduce the calculations.
+
+\appendix
+
+\section{The field of a cube, smearing and simulation}\label{app:cube}
+
+\emph{Field.} A uniform cube of density $\rho$ and edge $L$, centered at the origin, has the field \cite{nagy}
+\begin{equation}
+g_{x}(x,y,z)=G\rho\sum_{\rm corners}s\left[b\ln(c+r)+c\ln(b+r)-a\arctan\frac{bc}{ar}\right],
+\label{eq:cube}
+\end{equation}
+where $(a,b,c)$ is the vector from the point to the corner and $r$ its length. The sign $s$ is $+1$ for corners with an even
+number of positive coordinates and $-1$ for the others. We checked the formula against a numerical integral over the two faces
+across $x$ and against the known self-energy of a cube. The average over the cube is
+\begin{equation}
+\langle g_{x}^{2}\rangle=1.2222\,(G\rho L)^{2},
+\label{eq:meansquare}
+\end{equation}
+which is $(6.7\times10^{-8}\unit{m\,s^{-2}})^{2}$ for the test masses. With Eq.~(\ref{eq:single}) this gives
+$S_{a}=2.44\,G^{2}\mzero\rho/(\lambda L)$ for one cube and twice as much for the relative acceleration of two. The pull of the
+flashes in one cube on the other adds 0.21\%.
+
+\emph{Smearing.} For Gaussian profiles $1/r$ becomes $\mathrm{erf}(r/\sqrt2\rG)/r$, and the density of the flashes is the
+cube smeared over $\rC$. For $\rC=\rG$ equal to 0.1, 0.3, 1, 3 and 10\,mm the noise is 0.9999, 0.9989, 0.989, 0.915 and 0.473
+of its value without smearing.
+
+\emph{Simulation.} We let two free cubes flash at random places at five flashes per second each, applied
+Eq.~(\ref{eq:impulse}) to both after every flash, and computed the spectrum of their relative acceleration. In eight runs of
+$2^{15}$ seconds the ratio to Eq.~(\ref{eq:cubes}) was $0.999\pm0.021$ between 1 and 10\,mHz, $0.998\pm0.007$ between 10 and
+100\,mHz, and $1.003\pm0.003$ between 100 and 500\,mHz.
+
+\section{A ball in two places}\label{app:ball}
+
+The same impulses destroy the coherence of a body in a superposition of two places. This gives a second route to
+Eq.~(\ref{eq:force}). Take a uniform ball of mass $M$ and radius $R$ whose centers in the two branches are a distance $D$
+apart along $x$. A flash where the two balls overlap does not reveal the branch, but the phase of $\hat U_{G}$ differs between
+the branches. To second order in this phase the coherence decays at the rate
+\begin{equation}
+\Gamma_{G}=\frac{\mzero}{2\lambda\hbar^{2}}\int_{\rm overlap}\!\!\dd^{3}x\,\rho\,(\phi_{1}-\phi_{2})^{2}
+=\frac{G^{2}\mzero M^{3}}{\lambda\hbar^{2}R^{2}}\,K_{G}(\eta),\qquad K_{G}(\eta)=\frac{\eta^{2}(1-\eta)^{4}(4+\eta)}{10},
+\label{eq:ball}
+\end{equation}
+where $\phi_{1,2}$ are the Newtonian potentials of the two balls and $\eta=D/2R\le1$. To see this, place the centers at
+$x=\mp D/2$. In the overlap both potentials are quadratic, so $|\phi_{1}-\phi_{2}|=GMD\,|x|/R^{3}$. The section of the overlap at
+$x>0$ is a disk with the squared radius $R^{2}-(x+D/2)^{2}$, and
+\begin{equation}
+\int_{\rm overlap}\!\!\dd^{3}x\,x^{2}=2\pi\int_{0}^{R-D/2}\!\!\dd x\,x^{2}\left[R^{2}-\left(x+\frac D2\right)^{2}\right]
+=\frac{\pi}{15}\,R^{5}(1-\eta)^{4}(4+\eta).
+\label{eq:overlap}
+\end{equation}
+For small $D$ the rate tends to $D^{2}S_{F}/(4\hbar^{2})$ with $S_{F}=2\mzero M\langle g_{x}^{2}\rangle/\lambda$ and
+$\langle g_{x}^{2}\rangle=(GM/R^{2})^{2}/5$, which is Eq.~(\ref{eq:force}) for the ball.
+
+The closed form printed for $K_{G}$ in Eq.~(34) of the arXiv version of Ref.~\cite{pic25a} is larger, by a factor of $15\pi/8$
+at small $D$. The integral from which it was derived, Eq.~(F9) there, agrees with Eq.~(\ref{eq:ball}). Three slips follow it. In
+Eq.~(F10) the term $2\tilde{\boldsymbol z}\cdot\tilde{\boldsymbol D}$ has the wrong sign, and the prefactor of the second form is twice too large. In the last
+step of Eq.~(F11) the radial factor of the volume element in cylindrical coordinates is missing. With these three changes our
+integral gives the printed expression.
+
+\section{Details of the analysis of raw data}\label{app:test}
+
+\emph{Acceleration.} The telemetry holds the positions and angles of both test masses and the control forces and torques, once per
+second and as 32-bit numbers. Following Ref.~\cite{arm24}, but leaving the coupling to other motions to the fit below, we form
+\begin{equation}
+\Delta g=\ddot x+\omega_{2}^{2}\,x-\frac{F}{M},\qquad\omega_{2}^{2}=-4.5\times10^{-7}\unit{s^{-2}},
+\label{eq:deltag}
+\end{equation}
+where $x$ is the distance measured by the interferometer, $F$ the recorded control force on the second test mass along $x$, and
+$\omega_{2}^{2}$ the stiffness of its coupling to the spacecraft as measured by the mission. For $\ddot x$ we take second
+differences. No coefficient of this equation is fitted.
+
+\emph{Pickup.} Other motions leak into this signal. We subtract a sum of 30 series with constant coefficients: the other 11 positions
+and angles of the two masses, their second differences, the two other forces and the six torques. The coefficients come from a
+least-squares fit between 1 and 30\,mHz, in which each frequency is weighted with the inverse of the noise that is left. The
+position of the first mass along $z$ and its second difference do most of the work. With these two alone the level at 2.14 and
+3.57\,mHz is 2.18\,$\asd$, and with all 30 it is 2.07\,$\asd$.
+
+\emph{Transients.} A filter with the shape of the second derivative of a Gaussian of 60\,s marks deviations of more than five standard
+deviations. We cut out 15 minutes before and 50 minutes after each of them, and repeat the fit until the filter finds nothing new.
+Alternatively we fit and subtract the form with two decay times that the collaboration uses \cite{arm22}. The filter finds one
+transient in the 2.8 days, on 23 April at 03:28 UTC. Reference~\cite{st7} lists it at 03:25 and a second one at 13:22, which stays
+below our threshold.
+
+\emph{Injected noise.} A relative acceleration $n(t)$ changes the distance by $\delta x$ and the control force by $\delta F$. At each
+frequency
+\begin{equation}
+\delta\ddot x+\omega_{2}^{2}\,\delta x=n+\frac{\delta F}{M},\qquad\frac{\delta F}{M}=H\,\delta x,
+\label{eq:loop}
+\end{equation}
+where the response $H$ of the controller is measured from the recorded force and distance. For $n$ we take white Gaussian
+noise. We add $\delta x$ and $\delta F$ to the recorded values and round the sums to 32 bits. A noise as strong as the limit
+of Eq.~(\ref{eq:limit}) changes the distance by 9\,pm and the force by 0.18\,fN, while the recorded values vary by 365\,pm
+and 402\,fN (root mean square). Flashes would also move the first mass against the spacecraft, and its position is among the
+30 series. We leave this motion out. At the limit of Eq.~(\ref{eq:limit}) it would be less than 0.2\% of the recorded one at
+both frequencies, too little for the fit to absorb the noise with it. The pushes along the other axes and the torques are
+uncorrelated with the push along $x$, by the symmetry of the cubes.
+
+\begin{table}[t]
+\centering
+\caption{Trials with injected noise in the data of 21 to 24 April 2017. Recovered power is what the injected noise adds to the level,
+divided by its own power. The last column is the share of trials in which the 95\% limit for a single stretch lay above the injected
+noise. For weak injected noise it exceeds 95\%, because the other noise raises the limit.}
+\label{tab:test}
+\small
+\begin{tabular}{@{}lrrcc@{}}
+\toprule
+Transients and fit & Injected ($\asd$) & Trials & Recovered power & Limit held (\%)\\
+\midrule
+One transient, cut out & 1 & 960 & $0.998\pm0.006$ & 100\\
+ & 1.755 & 960 & $1.000\pm0.004$ & 100\\
+ & 2 & 960 & $1.001\pm0.003$ & 100\\
+ & 4 & 960 & $0.998\pm0.002$ & 100\\
+ & 8 & 960 & $1.000\pm0.002$ & $99.8\pm0.1$\\
+ & 40 & 960 & $1.005\pm0.002$ & $95.6\pm0.7$\\
+\midrule
+Three more transients, cut out & 1.755 & 480 & $1.005\pm0.005$ & 100\\
+ & 4 & 480 & $0.999\pm0.003$ & 100\\
+ & 8 & 480 & $1.003\pm0.003$ & $99.8\pm0.2$\\
+\midrule
+Three more transients, fitted & 1.755 & 480 & $1.006\pm0.005$ & 100\\
+ & 4 & 480 & $1.005\pm0.003$ & 100\\
+ & 8 & 480 & $1.010\pm0.003$ & 100\\
+\midrule
+Distance and force also fitted (wrong) & 2 & 480 & $0.865\pm0.004$ & 100\\
+ & 8 & 480 & $0.652\pm0.002$ & 0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Results.} Table~\ref{tab:test} lists the trials. The artificial transients start at random times, with impulses between 0.3 and
+30\,pm\,s$^{-1}$ and decay times between 10\,s and 50\,min. The projection of the final residual on the injected noise is 0.996 to
+0.998 of its full value when transients are cut out and 0.992 to 0.996 when they are fitted, so the fits absorb little of it.
+
+\emph{Blind copies.} The strengths were zero with a probability of 1/4 and otherwise spread evenly in the logarithm between 0.5 and
+10\,$\asd$. The program was fixed before they were drawn. The differences between recovered and injected power have a root mean square
+of 1.03 standard deviations. The largest is 3.6, which chance produces in about 1\% of such sets. Three earlier sets of 40, analyzed
+while the program was still being revised, also had all limits above the injected strengths. One more set was discarded unopened after
+we had found a flaw in the filter for transients.
+
+\emph{Scale of the control force.} The injected noise uses the recorded scale of the force, so an error in this scale would not show. On
+19 April 2017 the spacecraft was moved back and forth at 3.05\,mHz as a test. The force that explains the motion of the second mass
+is $1.088\pm0.005$ times the recorded one, or equal to it if it acts 1.3\,s late. We repeated the trials at 1.755 and 8\,$\asd$ with
+a true force that is 9\% stronger, 9\% weaker or 1.3\,s late. The recovered power stayed between 0.993 and 1.006, well within the
+allowance of 1\% in amplitude. The scale matters little because the controller hardly acts at the two frequencies. Only 13\% of a
+relative acceleration at 2.14\,mHz, and 1\% at 3.57\,mHz, shows in the control force. The rest shows in the distance, whose scale is
+the wavelength of the laser. The level of the data themselves, 2.07\,$\asd$, also changes by only 0.3\% if the force is 9\% stronger
+or weaker than recorded.
+
+\emph{The nine stretches} date from August 2016 to April 2017 and last between 0.4 and 4.7 days. We chose them by eye, from averages
+over eight hours, as the parts of the DRS data in which the noise had settled, and before the blind copies were drawn. Their levels
+are 7.72, 7.35, 5.72, 3.89, 3.94, 7.32, 7.47, 5.69 and 2.07\,$\asd$.
+
+\emph{The quiet days.} The low noise behind Eq.~(\ref{eq:raw}) is not a chance dip. It begins at 08:00 UTC on 21 April and ends at
+08:00 on 24 April, both times with a strong transient. In pieces of eight hours the level is 2.0 to 2.5\,$\asd$ within these days,
+and 5.7 to 6.7\,$\asd$ just before and after them. The DRS team also chose a run of 2.7 days that begins on 21 April to show the best
+performance of its system \cite{st7}. Our stretch lasts from 12:00 on the first day to 07:00 on the last. If it began up to four
+hours earlier or later, or ended up to eight hours earlier, the bound on $\lambda$ would change by between $-10$\% and $+2$\%. An
+allowance for the lowest of 100 stretches instead of nine would lower it by 4\%.
+
+\section{The limit from X rays in the GPSL model}\label{app:xray}
+
+Without $\hat H$ and the pull of the flashes, Eq.~(\ref{eq:master}) is exactly a double commutator,
+\begin{equation}
+\frac{\dd\state}{\dd t}=-\frac{\lambda}{2\mzero}\int\!\dd^{3}x\left[\sqrt{\hat\mu_{\rC}(\bx)},
+\left[\sqrt{\hat\mu_{\rC}(\bx)},\state\right]\right]
+\approx-\frac{\lambda}{8\mzero\rho}\int\!\dd^{3}x\,\bigl[\hat\mu_{\rC}(\bx),\left[\hat\mu_{\rC}(\bx),\state\right]\bigr].
+\label{eq:double}
+\end{equation}
+The second form holds in matter whose density $\rho$ is uniform on the scale $\rC$. The motion of single electrons and nuclei
+then changes $\hat\mu_{\rC}$ only by a small amount $\delta\hat\mu$, so that
+$\sqrt{\hat\mu_{\rC}}\approx\sqrt\rho+\delta\hat\mu/(2\sqrt\rho)$, and the constant drops out of the commutators. With a Gaussian
+profile the CSL model has the same
+term with the prefactor $\lambda_{\rm CSL}(4\pi\rC^{2})^{3/2}/(2\mzero^{2})$. The two models thus act in the same way on
+all electrons and nuclei, including the correlations that make their radiation interfere, if
+\begin{equation}
+\lambda_{\rm CSL}=\frac{\lambda\,\mzero}{4\rho\,(4\pi\rC^{2})^{3/2}} .
+\label{eq:scaling}
+\end{equation}
+The spectra of the X rays then agree, and a limit on $\lambda_{\rm CSL}$ becomes Eq.~(\ref{eq:xray}). The pull of the flashes
+shakes the charges as well. This can only add to the radiation. Summed over all directions, the two contributions do not interfere,
+since the localization and the pull come from the modulus and the phase of the same function of the positions, as in
+Section~\ref{sec:force}.
+
+\emph{Other profiles.} In uniform matter the localization shakes a charge at a rate proportional to $\int\!|\nabla w|^{2}$, where $w$
+is the profile with the standard deviation $\rC$ along each axis. As long as $\rC$ is much larger than an atom, the interference
+within the atom does not depend on the profile. The integral is
+\begin{equation}
+\int\!\dd^{3}x\,|\nabla w|^{2}=\frac{3}{2(4\pi)^{3/2}\rC^{5}}=\frac{0.0337}{\rC^{5}}\quad\text{for the Gaussian, and at least}\quad
+\frac{35}{486\pi\,\rC^{5}}=\frac{0.0229}{\rC^{5}} .
+\label{eq:rough}
+\end{equation}
+The least value belongs to $w\propto(1-s^{2})^{2}$ for $s=|\bx|/3\rC\le1$, with $w=0$ beyond. To see this, note that
+$-\nabla^{2}w$ equals $a-b\,s^{2}$ with positive constants $a$ and $b$ for $s<1$. For $s>1$ it is zero, while $a-b\,s^{2}$ is
+negative there. Any other profile $v$ with the same standard deviation gives $a-b\,s^{2}$ the same mean value as $w$ does. Hence
+$\int\nabla v\cdot\nabla w=-\int v\,\nabla^{2}w\ge\int|\nabla w|^{2}$, and the Cauchy--Schwarz inequality gives
+$\int|\nabla v|^{2}\ge\int|\nabla w|^{2}$. The limit of Eq.~(\ref{eq:xray}) thus rises by a factor of 1.47 at most.
+
+The second form of Eq.~(\ref{eq:double}) requires $\rC$ to be larger than about half the distance between atoms. We tested it for a cubic lattice with the
+density of liquid xenon and a spacing of 0.42\,nm, by comparing the product of the gradients of $\sqrt{\mu_{\rC}}$ that belong
+to two atoms with its value in uniform matter. The two agree within 0.6\% for $\rC=0.21$\,nm and to six digits for $\rC\ge0.42$\,nm.
+At $\rC=5.4$\,nm one atom contributes 0.003\% of the density at its place, and even atoms placed at random would vary the density by only 0.3\%.
+
+The spectrum used by XENONnT is simplified for $\rC\gtrsim11.5$\,nm \cite{xenon}. We compared it with the full expression \cite{pisc} for
+the orbital radii that the collaboration used. Between 1 and 140\,keV the two differ by at most 0.3\% at $\rC=5.4$\,nm and 2.9\% at 1.8\,nm.
+
+\begin{thebibliography}{99}
+\bibitem{bose} Bose S, Mazumdar A, Morley G W, Ulbricht H, Toro\v{s} M, Paternostro M, Geraci A A, Barker P F, Kim M S and Milburn G 2017 Spin entanglement witness for quantum gravity \href{https://doi.org/10.1103/PhysRevLett.119.240401}{\emph{Phys. Rev. Lett.} \textbf{119} 240401}
+\bibitem{marletto} Marletto C and Vedral V 2017 Gravitationally induced entanglement between two massive particles is sufficient evidence of quantum effects in gravity \href{https://doi.org/10.1103/PhysRevLett.119.240402}{\emph{Phys. Rev. Lett.} \textbf{119} 240402}
+\bibitem{kafri} Kafri D, Taylor J M and Milburn G J 2014 A classical channel model for gravitational decoherence \href{https://doi.org/10.1088/1367-2630/16/6/065020}{\emph{New J. Phys.} \textbf{16} 065020}
+\bibitem{tilloy16} Tilloy A and Di\'osi L 2016 Sourcing semiclassical gravity from spontaneously localized quantum matter \href{https://doi.org/10.1103/PhysRevD.93.024026}{\emph{Phys. Rev. D} \textbf{93} 024026}
+\bibitem{tilloy17} Tilloy A and Di\'osi L 2017 Principle of least decoherence for Newtonian semiclassical gravity \href{https://doi.org/10.1103/PhysRevD.96.104045}{\emph{Phys. Rev. D} \textbf{96} 104045}
+\bibitem{opp23x} Oppenheim J 2023 A postquantum theory of classical gravity? \href{https://doi.org/10.1103/PhysRevX.13.041040}{\emph{Phys. Rev. X} \textbf{13} 041040}
+\bibitem{galley} Galley T D, Giacomini F and Selby J H 2023 Any consistent coupling between classical gravity and quantum matter is fundamentally irreversible \href{https://doi.org/10.22331/q-2023-10-16-1142}{\emph{Quantum} \textbf{7} 1142}
+\bibitem{opp23n} Oppenheim J, Sparaciari C, \v{S}oda B and Weller-Davies Z 2023 Gravitationally induced decoherence vs space-time diffusion: testing the quantum nature of gravity \href{https://doi.org/10.1038/s41467-023-43348-2}{\emph{Nat. Commun.} \textbf{14} 7910}
+\bibitem{janse} Janse M, Uitenbroek D G, van Everdingen L, Plugge J, Hensen B and Oosterkamp T H 2024 Current experimental upper bounds on spacetime diffusion \href{https://doi.org/10.1103/PhysRevResearch.6.033076}{\emph{Phys. Rev. Research} \textbf{6} 033076}
+\bibitem{fabiano} Fabiano G, Fujita T, Matsumura A and Carney D 2026 Minimal noise in non-quantized gravity \href{https://arxiv.org/abs/2603.26075}{arXiv:2603.26075}
+\bibitem{angeli} Angeli O, Donadi S, Di Bartolomeo G, Gaona-Reyes J L, Vinante A and Bassi A 2025 Probing the quantum nature of gravity through classical diffusion \href{https://arxiv.org/abs/2501.13030}{arXiv:2501.13030}
+\bibitem{grw} Ghirardi G C, Rimini A and Weber T 1986 Unified dynamics for microscopic and macroscopic systems \href{https://doi.org/10.1103/PhysRevD.34.470}{\emph{Phys. Rev. D} \textbf{34} 470--91}
+\bibitem{bassi13} Bassi A, Lochan K, Satin S, Singh T P and Ulbricht H 2013 Models of wave-function collapse, underlying theories, and experimental tests \href{https://doi.org/10.1103/RevModPhys.85.471}{\emph{Rev. Mod. Phys.} \textbf{85} 471--527}
+\bibitem{tilloy18} Tilloy A 2018 Ghirardi--Rimini--Weber model with massive flashes \href{https://doi.org/10.1103/PhysRevD.97.021502}{\emph{Phys. Rev. D} \textbf{97} 021502}
+\bibitem{pic24} Piccione N 2024 A proposal for a new kind of spontaneous collapse model \href{https://doi.org/10.1007/s10701-023-00739-1}{\emph{Found. Phys.} \textbf{54} 4}
+\bibitem{pic25a} Piccione N and Bassi A 2025 Hybrid classical-quantum Newtonian gravity with stable vacuum \href{https://doi.org/10.1088/1361-6382/ae1540}{\emph{Class. Quantum Grav.} \textbf{42} 225002} (\href{https://arxiv.org/abs/2502.04996}{arXiv:2502.04996})
+\bibitem{pic26} Piccione N 2026 Gravitational Poissonian spontaneous localization model of hybrid quantum-classical Newtonian gravity: energy increase and experimental bounds \href{https://doi.org/10.1088/1361-6382/ae92e5}{\emph{Class. Quantum Grav.} \textbf{43} 165005}
+\bibitem{carl22} Carlesso M, Donadi S, Ferialdi L, Paternostro M, Ulbricht H and Bassi A 2022 Present status and future challenges of non-interferometric tests of collapse models \href{https://doi.org/10.1038/s41567-021-01489-5}{\emph{Nat. Phys.} \textbf{18} 243--50}
+\bibitem{guillot} Guillot S, Pavlov G G, Reyes C, Reisenegger A, Rodriguez L E, Rangelov B and Kargaltsev O 2019 Hubble Space Telescope nondetection of PSR~J2144$-$3933: the coldest known neutron star \href{https://doi.org/10.3847/1538-4357/ab0f38}{\emph{Astrophys. J.} \textbf{874} 175}
+\bibitem{lee} Lee J G, Adelberger E G, Cook T S, Fleischer S M and Heckel B R 2020 New test of the gravitational $1/r^{2}$ law at separations down to 52\,$\upmu$m \href{https://doi.org/10.1103/PhysRevLett.124.101101}{\emph{Phys. Rev. Lett.} \textbf{124} 101101}
+\bibitem{tan} Tan W-H \emph{et al} 2020 Improvement for testing the gravitational inverse-square law at the submillimeter range \href{https://doi.org/10.1103/PhysRevLett.124.051301}{\emph{Phys. Rev. Lett.} \textbf{124} 051301}
+\bibitem{caponi} Caponi M 2026 A torsion-balance upper bound on the smearing length of least-decoherence hybrid gravity, and the decoherence floor it implies {\em Preprint}, version 12.3, Zenodo \href{https://doi.org/10.5281/zenodo.24414151}{\mbox{10.5281/zenodo.24414151}}
+\bibitem{vourch} Vourc'h P 2026 What tests of the inverse-square law decide for classical gravity with a common Gaussian smearing {\em Preprint}, version 1, Zenodo \href{https://doi.org/10.5281/zenodo.25386199}{\mbox{10.5281/zenodo.25386199}}
+\bibitem{pic25b} Piccione N and Bassi A 2025 Exploring the effects of mass dependence in spontaneous collapse models \href{https://doi.org/10.1103/2yy5-tj85}{\emph{Phys. Rev. A} \textbf{112} 012212}
+\bibitem{arm16} Armano M \emph{et al} 2016 Sub-femto-$g$ free fall for space-based gravitational wave observatories: LISA Pathfinder results \href{https://doi.org/10.1103/PhysRevLett.116.231101}{\emph{Phys. Rev. Lett.} \textbf{116} 231101}
+\bibitem{arm18} Armano M \emph{et al} 2018 Beyond the required LISA free-fall performance: new LISA Pathfinder results down to 20\,$\upmu$Hz \href{https://doi.org/10.1103/PhysRevLett.120.061101}{\emph{Phys. Rev. Lett.} \textbf{120} 061101}
+\bibitem{arm24} Armano M \emph{et al} 2024 In-depth analysis of LISA Pathfinder performance results: time evolution, noise projection, physical models, and implications for LISA \href{https://doi.org/10.1103/PhysRevD.110.042004}{\emph{Phys. Rev. D} \textbf{110} 042004} (\href{https://arxiv.org/abs/2405.05207}{arXiv:2405.05207})
+\bibitem{carl16} Carlesso M, Bassi A, Falferi P and Vinante A 2016 Experimental bounds on collapse models from gravitational wave detectors \href{https://doi.org/10.1103/PhysRevD.94.124036}{\emph{Phys. Rev. D} \textbf{94} 124036}
+\bibitem{helou} Helou B, Slagmolen B J J, McClelland D E and Chen Y 2017 LISA pathfinder appreciably constrains collapse models \href{https://doi.org/10.1103/PhysRevD.95.084054}{\emph{Phys. Rev. D} \textbf{95} 084054}
+\bibitem{alta} Altamura D G A, Vinante A and Carlesso M 2025 Improved bounds on collapse models from rotational noise of the Laser Interferometer Space Antenna Pathfinder mission \href{https://doi.org/10.1103/PhysRevA.111.L020203}{\emph{Phys. Rev. A} \textbf{111} L020203}
+\bibitem{dai} Dai Q, Miao H and Ma Y 2024 Updating the constraint on the quantum collapse models via kilogram masses \href{https://arxiv.org/abs/2411.17588}{arXiv:2411.17588}
+\bibitem{oppsaj} Oppenheim J and Sajjad M 2026 Stochastic modes in postquantum classical gravity \href{https://arxiv.org/abs/2605.05375}{arXiv:2605.05375}
+\bibitem{bracc} Braccini L, Panella E, Serafini A, Bose S and Oppenheim J 2026 Millimetre-scale experiments can test the quantum nature of spacetime \href{https://arxiv.org/abs/2611.38148}{arXiv:2611.38148}
+\bibitem{boil} Boileau G, Christensen N and Meyer R 2022 Figures of merit for a stochastic gravitational-wave background measurement by LISA: implications of LISA Pathfinder noise correlations \href{https://doi.org/10.1103/PhysRevD.106.063025}{\emph{Phys. Rev. D} \textbf{106} 063025}
+\bibitem{arm22} Armano M \emph{et al} 2022 Transient acceleration events in LISA Pathfinder data: properties and possible physical origin \href{https://doi.org/10.1103/PhysRevD.106.062001}{\emph{Phys. Rev. D} \textbf{106} 062001}
+\bibitem{heasarc} HEASARC 2018 LPFFILES: LISA Pathfinder archive data summary NASA Goddard Space Flight Center \href{https://heasarc.gsfc.nasa.gov/W3Browse/all/lpffiles.html}{heasarc.gsfc.nasa.gov/W3Browse/all/lpffiles.html} (accessed 28 December 2026)
+\bibitem{st7} Anderson G \emph{et al} 2018 Experimental results from the ST7 mission on LISA Pathfinder \href{https://doi.org/10.1103/PhysRevD.98.102005}{\emph{Phys. Rev. D} \textbf{98} 102005} (\href{https://arxiv.org/abs/1809.08969}{arXiv:1809.08969})
+\bibitem{arm16g} Armano M \emph{et al} 2016 Constraints on LISA Pathfinder's self-gravity: design requirements, estimates and testing procedures \href{https://doi.org/10.1088/0264-9381/33/23/235015}{\emph{Class. Quantum Grav.} \textbf{33} 235015}
+\bibitem{aligo} Aasi J \emph{et al} (LIGO Scientific Collaboration) 2015 Advanced LIGO \href{https://doi.org/10.1088/0264-9381/32/7/074001}{\emph{Class. Quantum Grav.} \textbf{32} 074001}
+\bibitem{buik} Buikema A \emph{et al} 2020 Sensitivity and performance of the Advanced LIGO detectors in the third observing run \href{https://doi.org/10.1103/PhysRevD.102.062003}{\emph{Phys. Rev. D} \textbf{102} 062003}
+\bibitem{ligo} LIGO Scientific Collaboration 2022 Noise curves used for simulations in the update of the Observing Scenarios Paper Technical note \href{https://dcc.ligo.org/LIGO-T2000012/public}{LIGO-T2000012-v2}
+\bibitem{xenon} Aprile E \emph{et al} (XENON Collaboration) 2026 Challenging spontaneous quantum collapse with the XENONnT dark matter detector \href{https://doi.org/10.1103/2jm3-4976}{\emph{Phys. Rev. Lett.} \textbf{136} 120201}
+\bibitem{major} Arnquist I J \emph{et al} (Majorana Collaboration) 2022 Search for spontaneous radiation from wave function collapse in the Majorana Demonstrator \href{https://doi.org/10.1103/PhysRevLett.129.080401}{\emph{Phys. Rev. Lett.} \textbf{129} 080401}; erratum \href{https://doi.org/10.1103/PhysRevLett.130.239902}{\textbf{130} 239902}
+\bibitem{horowitz} Horowitz C J and Widmer-Schnidrig R 2020 Gravimeter search for compact dark matter objects moving in the Earth \href{https://doi.org/10.1103/PhysRevLett.124.051102}{\emph{Phys. Rev. Lett.} \textbf{124} 051102}
+\bibitem{hu} Hu W, Lawson M M, Budker D, Figueroa N L, Jackson Kimball D F, Mills A P Jr and Voigt C 2020 A network of superconducting gravimeters as a detector of matter with feeble nongravitational coupling \href{https://doi.org/10.1140/epjd/e2020-10069-8}{\emph{Eur. Phys. J. D} \textbf{74} 115}
+\bibitem{anderson} Anderson T W 1955 The integral of a symmetric unimodal function over a symmetric convex set and some probability inequalities \href{https://doi.org/10.1090/S0002-9939-1955-0069229-1}{\emph{Proc. Am. Math. Soc.} \textbf{6} 170--6}
+\bibitem{pisc} Piscicchia K, Donadi S, Manti S, Bassi A, Derakhshani M, Di\'osi L and Curceanu C 2024 X\mbox{-}ray emission from atomic systems can distinguish between prevailing dynamical wave-function collapse models \href{https://doi.org/10.1103/PhysRevLett.132.250203}{\emph{Phys. Rev. Lett.} \textbf{132} 250203} (\href{https://arxiv.org/abs/2301.09920}{arXiv:2301.09920})
+\bibitem{fu} Fu Q 1997 Spontaneous radiation of free electrons in a nonrelativistic collapse model \href{https://doi.org/10.1103/PhysRevA.56.1806}{\emph{Phys. Rev. A} \textbf{56} 1806--11}
+\bibitem{pearle99} Pearle P, Ring J, Collar J I and Avignone F T III 1999 The CSL collapse model and spontaneous radiation: an update \href{https://doi.org/10.1023/A:1018879201822}{\emph{Found. Phys.} \textbf{29} 465--80}
+\bibitem{xener} Aprile E \emph{et al} (XENON Collaboration) 2022 Search for new physics in electronic recoil data from XENONnT \href{https://doi.org/10.1103/PhysRevLett.129.161805}{\emph{Phys. Rev. Lett.} \textbf{129} 161805}
+\bibitem{nist} Hubbell J H and Seltzer S M 2004 Tables of X\mbox{-}ray mass attenuation coefficients and mass energy-absorption coefficients NIST Standard Reference Database 126 \href{https://doi.org/10.18434/T4D01F}{\mbox{10.18434/T4D01F}}
+\bibitem{pearle} Pearle P and Squires E 1994 Bound state excitation, nucleon decay experiments and models of wave function collapse \href{https://doi.org/10.1103/PhysRevLett.73.1}{\emph{Phys. Rev. Lett.} \textbf{73} 1--5}
+\bibitem{tumulka} Tumulka R 2006 On spontaneous wave function collapse and quantum field theory \href{https://doi.org/10.1098/rspa.2005.1636}{\emph{Proc. R. Soc. A} \textbf{462} 1897--908}
+\bibitem{pedal} Pedalino S, Ram\'irez-Galindo B E, Ferstl R, Hornberger K, Arndt M and Gerlich S 2026 Probing quantum mechanics with nanoparticle matter-wave interferometry \href{https://doi.org/10.1038/s41586-025-09917-9}{\emph{Nature} \textbf{649} 866--70}
+\bibitem{maqro} Kaltenbaek R \emph{et al} 2016 Macroscopic quantum resonators (MAQRO): 2015 update \href{https://doi.org/10.1140/epjqt/s40507-016-0043-7}{\emph{EPJ Quantum Technol.} \textbf{3} 5}
+\bibitem{nagy} Nagy D 1966 The gravitational attraction of a right rectangular prism \href{https://doi.org/10.1190/1.1439779}{\emph{Geophysics} \textbf{31} 362--71}
+\end{thebibliography}
+\end{document}
